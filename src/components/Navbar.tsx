@@ -8,7 +8,7 @@ import { buildWhatsappUrl } from "@/lib/validation";
 
 interface NavbarProps {
   whatsappNumber: string;
-  activePath?: "/" | "/chi-siamo";
+  activePath?: "/" | "/collezione" | "/chi-siamo";
   onNavigate?: (sectionId: string) => void;
 }
 
@@ -101,22 +101,17 @@ export function Navbar({
               </Link>
             )}
 
-            {isHome ? (
-              <a
-                href="#collezione"
-                onClick={(e) => handleAnchorClick(e, "collezione", true)}
-                className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
-              >
-                Collezione
-              </a>
-            ) : (
-              <Link
-                href="/#collezione"
-                className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
-              >
-                Collezione
-              </Link>
-            )}
+            <Link
+              href="/collezione"
+              aria-current={activePath === "/collezione" ? "page" : undefined}
+              className={`text-xs font-medium uppercase tracking-[0.22em] transition-colors duration-200 ${
+                activePath === "/collezione"
+                  ? "text-[#E5C77B]"
+                  : "text-[#C9CFD8] hover:text-[#E5C77B]"
+              }`}
+            >
+              Collezione
+            </Link>
 
             <Link
               href="/chi-siamo"
@@ -186,23 +181,17 @@ export function Navbar({
                 </Link>
               )}
 
-              {isHome ? (
-                <a
-                  href="#collezione"
-                  onClick={(e) => handleAnchorClick(e, "collezione", true)}
-                  className="rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
-                >
-                  Collezione
-                </a>
-              ) : (
-                <Link
-                  href="/#collezione"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
-                >
-                  Collezione
-                </Link>
-              )}
+              <Link
+                href="/collezione"
+                onClick={() => setMobileOpen(false)}
+                className={`rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] transition-colors hover:bg-white/5 ${
+                  activePath === "/collezione"
+                    ? "bg-[#D4AF6A]/10 text-[#E5C77B]"
+                    : "text-[#C9CFD8] hover:text-[#E5C77B]"
+                }`}
+              >
+                Collezione
+              </Link>
 
               <Link
                 href="/chi-siamo"

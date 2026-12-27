@@ -4,9 +4,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { CollectionBannerSection } from "@/components/CollectionBannerSection";
 import { CraftDetailsSection } from "@/components/CraftDetailsSection";
 import { EleganceSection } from "@/components/EleganceSection";
-import { GallerySection } from "@/components/GallerySection";
 import { HeroDialVault } from "@/components/HeroDialVault";
 import { ConciergeFooter, MaisonSection } from "@/components/MaisonFooterSection";
 import { MarbleBackground } from "@/components/MarbleBackground";
@@ -112,7 +112,6 @@ export function ShowcaseClient({ catalog }: ShowcaseClientProps) {
           settings={catalog.settings}
           onActiveAccentChange={setActiveAccent}
           onSelectWatch={setSelectedWatch}
-          onExploreCollection={() => scrollToSection("collezione")}
         />
 
         <MaisonSection />
@@ -121,10 +120,7 @@ export function ShowcaseClient({ catalog }: ShowcaseClientProps) {
 
         <CraftDetailsSection />
 
-        <GallerySection
-          watches={visibleWatches}
-          onSelectWatch={setSelectedWatch}
-        />
+        <CollectionBannerSection watchCount={visibleWatches.length} />
 
         <ConciergeFooter settings={catalog.settings} />
       </main>

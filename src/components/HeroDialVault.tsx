@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowDown, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { SiteSettings, WatchItem } from "@/types/catalog";
@@ -13,7 +14,6 @@ interface HeroDialVaultProps {
   settings: SiteSettings;
   onActiveAccentChange: (hex: string) => void;
   onSelectWatch: (watch: WatchItem) => void;
-  onExploreCollection: () => void;
 }
 
 export function HeroDialVault({
@@ -21,7 +21,6 @@ export function HeroDialVault({
   settings,
   onActiveAccentChange,
   onSelectWatch,
-  onExploreCollection,
 }: HeroDialVaultProps) {
   const heroWatches = watches.filter((w) => w.featuredInHero);
   const featured = heroWatches.length > 0 ? heroWatches : watches;
@@ -250,14 +249,13 @@ export function HeroDialVault({
               </button>
             ) : null}
 
-            <button
-              type="button"
-              onClick={onExploreCollection}
-              className="liquid-glass-pill inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#D7DCE4] transition-colors hover:border-[#D4AF6A]/45 hover:text-white"
+            <Link
+              href="/collezione"
+              className="liquid-glass-pill group inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-xs font-medium uppercase tracking-[0.2em] text-[#D7DCE4] transition-colors hover:border-[#D4AF6A]/45 hover:text-white"
             >
               Esplora la Collezione
-              <ArrowDown className="h-3.5 w-3.5 text-[#C9CFD8]" />
-            </button>
+              <ArrowRight className="h-3.5 w-3.5 text-[#C9CFD8] transition-transform duration-300 group-hover:translate-x-0.5" />
+            </Link>
           </div>
         </div>
 

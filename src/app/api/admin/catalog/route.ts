@@ -46,6 +46,7 @@ export async function PUT(request: NextRequest) {
   try {
     const saved = await writeCatalog(parsed.data);
     revalidatePath("/");
+    revalidatePath("/collezione");
     revalidatePath("/chi-siamo");
     revalidatePath("/admin");
     return NextResponse.json({ ok: true, catalog: saved });
