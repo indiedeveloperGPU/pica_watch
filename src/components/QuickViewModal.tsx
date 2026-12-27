@@ -121,14 +121,17 @@ export function QuickViewModal({
           {/* Dettagli & CTA Concierge */}
           <div className="flex flex-col md:col-span-6">
             <div className="flex flex-wrap items-center gap-2.5 pr-10">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 text-[11px] font-medium text-[#E5E9F0]">
+              {watch.status === "Venduto" ? (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/25 bg-rose-500/10 px-3 py-1 text-[11px] font-medium text-rose-200">
+                  <span className="h-2 w-2 rounded-full bg-rose-400" />
+                  Venduto
+                </span>
+              ) : null}
+              <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.26em] text-[#D4AF6A]">
                 <span
                   className="h-2 w-2 rounded-full"
                   style={{ backgroundColor: watch.accentColor }}
                 />
-                {watch.status}
-              </span>
-              <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[#8E95A2]">
                 {watch.modelName}
               </span>
             </div>

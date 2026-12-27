@@ -3,36 +3,11 @@
 import { useEffect, useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { formatPriceDisplay } from "@/lib/validation";
-import type { WatchItem, WatchStatus } from "@/types/catalog";
+import type { WatchItem } from "@/types/catalog";
 
 interface WatchCardProps {
   watch: WatchItem;
   onSelect: (watch: WatchItem) => void;
-}
-
-function getStatusTone(status: WatchStatus): { dot: string; badge: string } {
-  switch (status) {
-    case "Disponibile":
-      return {
-        dot: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.75)]",
-        badge: "border-emerald-400/25 bg-emerald-500/10 text-emerald-200",
-      };
-    case "Edizione Limitata":
-      return {
-        dot: "bg-[#E5C77B] shadow-[0_0_8px_rgba(229,199,123,0.75)]",
-        badge: "border-[#D4AF6A]/35 bg-[#D4AF6A]/12 text-[#F5E0A3]",
-      };
-    case "Su Richiesta":
-      return {
-        dot: "bg-[#C9CFD8]",
-        badge: "border-white/15 bg-white/[0.06] text-[#D8DDE6]",
-      };
-    case "Venduto":
-      return {
-        dot: "bg-rose-400/70",
-        badge: "border-rose-400/20 bg-rose-500/10 text-rose-200/80",
-      };
-  }
 }
 
 export function WatchCard({ watch, onSelect }: WatchCardProps) {
@@ -113,8 +88,6 @@ export function WatchCard({ watch, onSelect }: WatchCardProps) {
     };
   }, []);
 
-  const tone = getStatusTone(watch.status);
-
   return (
     <button
       ref={cardRef}
@@ -153,13 +126,12 @@ export function WatchCard({ watch, onSelect }: WatchCardProps) {
           className="watch-vignette pointer-events-none absolute inset-0"
         />
 
-        {/* Badge Stato */}
-        <span
-          className={`absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium tracking-[0.08em] backdrop-blur-md ${tone.badge}`}
-        >
-          <span className={`h-1.5 w-1.5 rounded-full ${tone.dot}`} />
-          {watch.status}
-        </span>
+        {watch.status === "Venduto" ? (
+          <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1.5 rounded-full border border-rose-400/25 bg-black/65 px-2.5 py-1 text-[10px] font-medium tracking-[0.08em] text-rose-200 backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-rose-400" />
+            Venduto
+          </span>
+        ) : null}
 
         {/* Pallino colore accento quadrante */}
         <span
