@@ -1,6 +1,6 @@
-import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 import { verifyRequestAdminSession } from "@/lib/auth";
+import { revalidateCatalogRoutes } from "@/lib/revalidation";
 import { deleteStoredImage, readCatalog, writeCatalog } from "@/lib/storage";
 import { deleteImageSchema, deleteWatchSchema } from "@/lib/validation";
 
@@ -43,10 +43,7 @@ async function handleDelete(request: NextRequest) {
         }
       }
 
-      revalidatePath("/");
-      revalidatePath("/collezione");
-      revalidatePath("/chi-siamo");
-      revalidatePath("/admin");
+      revalidateCatalogRoutes();
       return NextResponse.json({ ok: true, catalog: updated });
     } catch (error) {
       console.error("[PICA] Errore eliminazione orologio:", error);

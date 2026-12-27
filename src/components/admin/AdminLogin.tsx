@@ -4,7 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Eye, EyeOff, Loader2, Lock } from "lucide-react";
-import { PicaLogo } from "@/components/PicaLogo";
+import { PicaLogo } from "@/components/brand/PicaLogo";
+import { loginAdmin } from "@/services/admin-api";
 
 export function AdminLogin() {
   const router = useRouter();
@@ -21,27 +22,15 @@ export function AdminLogin() {
     setError(null);
 
     try {
-      const response = await fetch("/api/admin/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password }),
-      });
-
-      const payload = (await response.json().catch(() => ({}))) as {
-        error?: string;
-        ok?: boolean;
-      };
-
-      if (!response.ok) {
-        setError(payload.error || "Credenziali non valide.");
-        setSubmitting(false);
-        return;
-      }
-
+      await loginAdmin(password);
       setPassword("");
       router.refresh();
-    } catch {
-      setError("Errore di connessione. Riprova tra qualche istante.");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Errore di connessione. Riprova tra qualche istante."
+      );
       setSubmitting(false);
     }
   };

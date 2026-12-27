@@ -53,19 +53,19 @@ export function QuickViewModal({
   const specs = [
     {
       label: "Cassa",
-      value: watch.specs?.cassa || "Rettangolare Tank — Finitura Oro Lucido",
+      value: watch.specs?.cassa || "Acciaio Inossidabile — Finitura Oro",
     },
     {
       label: "Quadrante",
-      value: watch.specs?.quadrante || watch.dialName,
+      value: watch.specs?.quadrante || watch.dialName || watch.modelName,
     },
     {
       label: "Cinturino",
-      value: watch.specs?.cinturino || "Pelle Nera Stampa Alligatore",
+      value: watch.specs?.cinturino || "Pelle Nera Selezionata",
     },
     {
       label: "Movimento",
-      value: watch.specs?.movimento || "Quarzo di Precisione",
+      value: watch.specs?.movimento || "Movimento al Quarzo di Precisione",
     },
   ];
 
@@ -77,7 +77,6 @@ export function QuickViewModal({
       data-lenis-prevent
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
     >
-      {/* Backdrop */}
       <button
         type="button"
         aria-label="Chiudi finestra dettagli"
@@ -85,9 +84,7 @@ export function QuickViewModal({
         className="fixed inset-0 bg-black/78 backdrop-blur-md transition-opacity"
       />
 
-      {/* Pannello Modale Liquid Glass */}
       <div className="liquid-glass-modal relative z-10 max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-[32px] p-5 sm:p-7">
-        {/* Bottone chiusura */}
         <button
           type="button"
           onClick={onClose}
@@ -98,7 +95,6 @@ export function QuickViewModal({
         </button>
 
         <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8">
-          {/* Immagine ingrandita a nitidezza controllata (<= 420px) */}
           <div className="relative flex justify-center md:col-span-6">
             <div
               aria-hidden="true"
@@ -120,7 +116,6 @@ export function QuickViewModal({
             </div>
           </div>
 
-          {/* Dettagli & CTA Concierge */}
           <div className="flex flex-col md:col-span-6">
             <div className="flex flex-wrap items-center gap-2.5 pr-10">
               {watch.status === "Venduto" ? (
@@ -134,7 +129,9 @@ export function QuickViewModal({
                   className="h-2 w-2 rounded-full"
                   style={{ backgroundColor: watch.accentColor }}
                 />
-                {watch.modelName}
+                {watch.collection === "special"
+                  ? "Special Edition"
+                  : "Collezione PICA"}
               </span>
             </div>
 
@@ -161,7 +158,6 @@ export function QuickViewModal({
               </p>
             ) : null}
 
-            {/* Specifiche essenziali */}
             <dl className="mt-4 grid grid-cols-1 gap-2 border-y border-white/10 py-3.5 sm:grid-cols-2">
               {specs.map((spec) => (
                 <div
@@ -178,7 +174,6 @@ export function QuickViewModal({
               ))}
             </dl>
 
-            {/* CTA Acquisto PayPal + WhatsApp + Email */}
             <div className="mt-4 flex flex-col gap-2.5">
               {watch.paypalUrl ? (
                 <a

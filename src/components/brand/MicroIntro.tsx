@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
-import { PicaLogo } from "@/components/PicaLogo";
+import { PicaLogo } from "@/components/brand/PicaLogo";
 
 /**
- * Micro-Intro elegante (< 1.0s), non bloccante e automaticamente disattivata
- * quando prefers-reduced-motion è attivo. I 3 poligoni del simbolo PICA
- * convergono fluidamente prima di rivelare la Hero.
+ * Micro-Intro non bloccante (< 1.0s), disattivata con prefers-reduced-motion.
  */
 export function MicroIntro() {
   const overlayRef = useRef<HTMLDivElement | null>(null);
@@ -95,10 +93,7 @@ export function MicroIntro() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#060607]/95 backdrop-blur-md motion-reduce:hidden"
     >
-      <div
-        ref={logoWrapRef}
-        className="flex flex-col items-center gap-4"
-      >
+      <div ref={logoWrapRef} className="flex flex-col items-center gap-4">
         <PicaLogo size={74} variant="gold" />
         <span
           data-pica-wordmark

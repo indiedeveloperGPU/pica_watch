@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import { usePointerTilt } from "@/hooks/usePointerTilt";
 import { formatPriceDisplay } from "@/lib/validation";
 import type { WatchItem } from "@/types/catalog";
 
@@ -14,79 +15,13 @@ export function WatchCard({ watch, onSelect }: WatchCardProps) {
   const cardRef = useRef<HTMLElement | null>(null);
   const sheenRef = useRef<HTMLDivElement | null>(null);
 
-  // Tilt 3D fisico reattivo al cursore su desktop + riflesso vetro zaffiro
-  useEffect(() => {
-    const card = cardRef.current;
-    if (!card) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let targetRx = 0;
-    let targetRy = 0;
-    let currentRx = 0;
-    let currentRy = 0;
-    let specX = 50;
-    let specY = 30;
-    let rafId = 0;
-
-    const tick = () => {
-      currentRx += (targetRx - currentRx) * 0.12;
-      currentRy += (targetRy - currentRy) * 0.12;
-
-      card.style.transform = `perspective(950px) rotateX(${currentRx.toFixed(
-        2
-      )}deg) rotateY(${currentRy.toFixed(2)}deg) translateZ(0)`;
-
-      if (sheenRef.current) {
-        sheenRef.current.style.background = `radial-gradient(circle at ${specX.toFixed(
-          1
-        )}% ${specY.toFixed(
-          1
-        )}%, rgba(255,255,255,0.22) 0%, rgba(212,175,106,0.08) 28%, transparent 62%)`;
-      }
-
-      if (
-        Math.abs(targetRx - currentRx) > 0.03 ||
-        Math.abs(targetRy - currentRy) > 0.03
-      ) {
-        rafId = window.requestAnimationFrame(tick);
-      } else {
-        rafId = 0;
-      }
-    };
-
-    const start = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(tick);
-    };
-
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      const rect = card.getBoundingClientRect();
-      const nx = (e.clientX - rect.left) / Math.max(rect.width, 1);
-      const ny = (e.clientY - rect.top) / Math.max(rect.height, 1);
-      targetRy = (nx - 0.5) * 11;
-      targetRx = (0.5 - ny) * 10;
-      specX = nx * 100;
-      specY = ny * 100;
-      if (sheenRef.current) sheenRef.current.style.opacity = "1";
-      start();
-    };
-
-    const onPointerLeave = () => {
-      targetRx = 0;
-      targetRy = 0;
-      if (sheenRef.current) sheenRef.current.style.opacity = "0";
-      start();
-    };
-
-    card.addEventListener("pointermove", onPointerMove);
-    card.addEventListener("pointerleave", onPointerLeave);
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      card.removeEventListener("pointermove", onPointerMove);
-      card.removeEventListener("pointerleave", onPointerLeave);
-    };
-  }, []);
+  usePointerTilt(cardRef, sheenRef, {
+    perspective: 950,
+    maxRotateX: 10,
+    maxRotateY: 11,
+    damping: 0.12,
+    hideSpecularOnLeave: true,
+  });
 
   const titleLine = watch.modelName;
   const subtitleLine = watch.dialName.trim();
@@ -97,25 +32,24 @@ export function WatchCard({ watch, onSelect }: WatchCardProps) {
       data-watch-card
       className="liquid-glass group relative flex w-full flex-col overflow-hidden rounded-[28px] p-3.5 text-left transition-shadow duration-300 will-change-transform hover:shadow-[0_28px_72px_-18px_rgba(0,0,0,0.92)] sm:p-4"
     >
-      {/* Riflesso speculare zaffiro al passaggio del puntatore */}
       <div
         ref={sheenRef}
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-20 rounded-[28px] opacity-0 transition-opacity duration-300"
       />
 
-      {/* Micro-alone cromatico discreto */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full opacity-20 blur-3xl transition-opacity duration-500 group-hover:opacity-45"
         style={{ backgroundColor: watch.accentColor }}
       />
 
-      {/* Immagine cliccabile -> Quick-View */}
       <button
         type="button"
         onClick={() => onSelect(watch)}
-        aria-label={`Apri dettagli di ${titleLine}${subtitleLine ? ` — ${subtitleLine}` : ""}`}
+        aria-label={`Apri dettagli di ${titleLine}${
+          subtitleLine ? ` — ${subtitleLine}` : ""
+        }`}
         className="relative mx-auto block aspect-square w-full max-w-[420px] cursor-pointer overflow-hidden rounded-[20px] border border-white/10 bg-[#08090B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]/70"
       >
         <img
@@ -139,7 +73,6 @@ export function WatchCard({ watch, onSelect }: WatchCardProps) {
           </span>
         ) : null}
 
-        {/* Pallino colore accento quadrante */}
         <span
           aria-hidden="true"
           className="absolute bottom-3 right-3 z-10 h-2.5 w-2.5 rounded-full border border-white/30 shadow-md"
@@ -147,7 +80,6 @@ export function WatchCard({ watch, onSelect }: WatchCardProps) {
         />
       </button>
 
-      {/* Info modello + descrizione + azioni */}
       <div className="relative z-10 mt-4 flex flex-1 flex-col justify-between px-1 pb-1">
         <div>
           <button

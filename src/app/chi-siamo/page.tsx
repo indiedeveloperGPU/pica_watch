@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ChiSiamoClient } from "@/components/ChiSiamoClient";
+import { ChiSiamoPageClient } from "@/components/pages/ChiSiamoPageClient";
 import { readCatalog } from "@/lib/storage";
 
 export const revalidate = 3600;
@@ -12,5 +12,5 @@ export const metadata: Metadata = {
 
 export default async function ChiSiamoPage() {
   const catalog = await readCatalog();
-  return <ChiSiamoClient settings={catalog.settings} />;
+  return <ChiSiamoPageClient settings={catalog.settings} />;
 }

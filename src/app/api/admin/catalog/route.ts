@@ -1,6 +1,6 @@
-import { revalidatePath } from "next/cache";
 import { NextResponse, type NextRequest } from "next/server";
 import { verifyRequestAdminSession } from "@/lib/auth";
+import { revalidateCatalogRoutes } from "@/lib/revalidation";
 import { getStorageMode, readCatalog, writeCatalog } from "@/lib/storage";
 import { catalogDataSchema } from "@/lib/validation";
 
@@ -45,10 +45,7 @@ export async function PUT(request: NextRequest) {
 
   try {
     const saved = await writeCatalog(parsed.data);
-    revalidatePath("/");
-    revalidatePath("/collezione");
-    revalidatePath("/chi-siamo");
-    revalidatePath("/admin");
+    revalidateCatalogRoutes();
     return NextResponse.json({ ok: true, catalog: saved });
   } catch (error) {
     console.error("[PICA] Errore salvataggio catalogo:", error);

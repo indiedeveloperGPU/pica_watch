@@ -3,12 +3,15 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, MessageCircle, X } from "lucide-react";
-import { PicaLogo } from "@/components/PicaLogo";
+import { PicaLogo } from "@/components/brand/PicaLogo";
+import { CONTACTS_CONTENT } from "@/content/contacts";
 import { buildWhatsappUrl } from "@/lib/validation";
+
+export type PublicRoutePath = "/" | "/collezione" | "/chi-siamo";
 
 interface NavbarProps {
   whatsappNumber: string;
-  activePath?: "/" | "/collezione" | "/chi-siamo";
+  activePath?: PublicRoutePath;
   onNavigate?: (sectionId: string) => void;
 }
 
@@ -21,7 +24,7 @@ export function Navbar({
 
   const conciergeHref = buildWhatsappUrl(
     whatsappNumber,
-    "Buongiorno Maison PICA, desidero ricevere una consulenza privata sulla collezione."
+    CONTACTS_CONTENT.navbarWhatsappMessage
   );
 
   const isHome = activePath === "/";
@@ -48,7 +51,6 @@ export function Navbar({
           aria-label="Navigazione principale PICA"
           className="liquid-glass-pill flex items-center justify-between rounded-full px-4 py-2.5 sm:px-6"
         >
-          {/* Brand lockup */}
           {isHome ? (
             <a
               href="#top"
@@ -134,7 +136,7 @@ export function Navbar({
             </a>
           </div>
 
-          {/* Right CTA & Mobile menu button */}
+          {/* Right CTA & Mobile menu toggle */}
           <div className="flex items-center gap-2.5">
             <a
               href={conciergeHref}

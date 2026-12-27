@@ -12,7 +12,6 @@ export interface PicaLogoProps {
 /**
  * Simbolo ufficiale PICA: uccello geometrico stilizzato a forma di lancette,
  * composto da 3 poligoni distinti separati da tagli netti di spazio negativo.
- * Proporzioni ricavate fedelmente dal riferimento ufficiale del quadrante PICA.
  */
 export function PicaLogo({
   className = "",
@@ -126,21 +125,16 @@ export function PicaLogo({
         )}
       </defs>
 
-      {/* 1. Poligono principale a sinistra/centro (chevron / ali aperte) */}
       <polygon
         data-pica-poly="1"
         points="2,2 72,39 85,55.5 8,105 48,56"
         fill={`url(#${primaryGradId})`}
       />
-
-      {/* 2. Triangolo allungato in alto a destra (ala superiore / becco) */}
       <polygon
         data-pica-poly="2"
         points="79,36 130,11 90,51"
         fill={`url(#${topWingGradId})`}
       />
-
-      {/* 3. Piccolo triangolo in basso a destra con base inferiore orizzontale */}
       <polygon
         data-pica-poly="3"
         points="65,77 88.5,62 103,77"

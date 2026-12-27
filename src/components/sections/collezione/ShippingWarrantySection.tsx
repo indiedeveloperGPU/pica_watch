@@ -1,6 +1,7 @@
 "use client";
 
 import { ShieldCheck, Truck } from "lucide-react";
+import { SHIPPING_WARRANTY_CONTENT } from "@/content/collezione";
 
 export function ShippingWarrantySection() {
   return (
@@ -20,16 +21,15 @@ export function ShippingWarrantySection() {
               <div className="mb-3 inline-flex items-center gap-3">
                 <span className="h-px w-8 bg-gradient-to-r from-[#D4AF6A] to-transparent" />
                 <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#D4AF6A]">
-                  SPEDIZIONE E GARANZIA
+                  {SHIPPING_WARRANTY_CONTENT.eyebrow}
                 </span>
               </div>
               <h2 className="font-serif text-3xl font-medium tracking-[-0.01em] text-[#F6F7F9] sm:text-4xl lg:text-[2.65rem]">
-                La qualità PICA, con la sicurezza che meriti.
+                {SHIPPING_WARRANTY_CONTENT.title}
               </h2>
             </div>
 
             <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
-              {/* Card 1: Spedizione Gratuita */}
               <article className="flex flex-col justify-between rounded-[26px] border border-white/12 bg-white/[0.03] p-6 sm:p-7">
                 <div>
                   <div className="flex items-center justify-between">
@@ -37,22 +37,18 @@ export function ShippingWarrantySection() {
                       <Truck className="h-5 w-5" />
                     </span>
                     <span className="font-serif text-lg tracking-[0.2em] text-[#7E8591]">
-                      I
+                      {SHIPPING_WARRANTY_CONTENT.shipping.roman}
                     </span>
                   </div>
 
                   <h3 className="mt-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#E5C77B]">
-                    SPEDIZIONE GRATUITA
+                    {SHIPPING_WARRANTY_CONTENT.shipping.title}
                   </h3>
 
                   <div className="mt-3.5 space-y-2.5 text-sm leading-relaxed text-[#B8BFC9]">
-                    <p>
-                      Preparazione e affidamento al corriere entro 1 giorno
-                      lavorativo, salvo imprevisti.
-                    </p>
+                    <p>{SHIPPING_WARRANTY_CONTENT.shipping.primaryText}</p>
                     <p className="text-[#9AA1AE]">
-                      I tempi di consegna variano in base al corriere e alla
-                      destinazione.
+                      {SHIPPING_WARRANTY_CONTENT.shipping.secondaryText}
                     </p>
                   </div>
                 </div>
@@ -60,7 +56,6 @@ export function ShippingWarrantySection() {
                 <div className="mt-6 h-px w-12 bg-gradient-to-r from-[#D4AF6A]/60 to-transparent" />
               </article>
 
-              {/* Card 2: Garanzia 2 Anni */}
               <article className="flex flex-col justify-between rounded-[26px] border border-white/12 bg-white/[0.03] p-6 sm:p-7">
                 <div>
                   <div className="flex items-center justify-between">
@@ -68,17 +63,16 @@ export function ShippingWarrantySection() {
                       <ShieldCheck className="h-5 w-5" />
                     </span>
                     <span className="font-serif text-lg tracking-[0.2em] text-[#7E8591]">
-                      II
+                      {SHIPPING_WARRANTY_CONTENT.warranty.roman}
                     </span>
                   </div>
 
                   <h3 className="mt-5 text-xs font-semibold uppercase tracking-[0.28em] text-[#E5C77B]">
-                    GARANZIA 2 ANNI
+                    {SHIPPING_WARRANTY_CONTENT.warranty.title}
                   </h3>
 
                   <p className="mt-3.5 text-sm leading-relaxed text-[#B8BFC9]">
-                    Ogni orologio PICA è coperto dalla garanzia legale di
-                    conformità di 24 mesi, secondo la normativa vigente.
+                    {SHIPPING_WARRANTY_CONTENT.warranty.text}
                   </p>
                 </div>
 
