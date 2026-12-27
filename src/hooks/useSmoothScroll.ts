@@ -21,18 +21,30 @@ export function queueSectionScroll(sectionId: string): void {
   }
 }
 
+function stripUrlHash(): void {
+  if (typeof window !== "undefined" && window.location.hash) {
+    window.history.replaceState(
+      window.history.state,
+      "",
+      window.location.pathname + window.location.search
+    );
+  }
+}
+
 interface UseSmoothScrollOptions {
   paused?: boolean;
 }
 
 /**
  * Gestisce Lenis smooth scrolling sincronizzato con GSAP ScrollTrigger,
- * supporta lo scroll cross-page senza hash nell'URL e pulisce eventuali #hash.
+ * supporta lo scroll cross-page senza hash nell'URL e pulisce sempre eventuali #hash.
  */
 export function useSmoothScroll({ paused = false }: UseSmoothScrollOptions = {}) {
   const lenisRef = useRef<Lenis | null>(null);
 
   const scrollToSection = useCallback((sectionId: string) => {
+    stripUrlHash();
+
     if (sectionId === "top") {
       if (lenisRef.current) {
         lenisRef.current.scrollTo(0);
@@ -79,7 +91,28 @@ export function useSmoothScroll({ paused = false }: UseSmoothScrollOptions = {})
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Gestisce eventuale target cross-page prenotato o hash diretto nell'URL (e lo rimuove dalla barra)
+    const scrollToTargetDelayed = (targetId: string) => {
+      window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(el, { offset: -20 });
+        } else {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 120);
+    };
+
+    const handleHashChange = () => {
+      if (!window.location.hash) return;
+      const hashId = window.location.hash.slice(1);
+      stripUrlHash();
+      if (hashId) {
+        scrollToTargetDelayed(hashId);
+      }
+    };
+
+    // Gestisce eventuale target cross-page prenotato o hash presente all'apertura
     let pendingTarget: string | null = null;
     try {
       pendingTarget = window.sessionStorage.getItem(PENDING_SCROLL_KEY);
@@ -95,31 +128,17 @@ export function useSmoothScroll({ paused = false }: UseSmoothScrollOptions = {})
       if (!pendingTarget && hashId) {
         pendingTarget = hashId;
       }
-      window.history.replaceState(
-        null,
-        "",
-        window.location.pathname + window.location.search
-      );
+      stripUrlHash();
     }
 
-    let scrollTimer: number | null = null;
     if (pendingTarget) {
-      const targetId = pendingTarget;
-      scrollTimer = window.setTimeout(() => {
-        const el = document.getElementById(targetId);
-        if (!el) return;
-        if (lenisRef.current) {
-          lenisRef.current.scrollTo(el, { offset: -20 });
-        } else {
-          el.scrollIntoView({ behavior: "smooth" });
-        }
-      }, 120);
+      scrollToTargetDelayed(pendingTarget);
     }
+
+    window.addEventListener("hashchange", handleHashChange);
 
     return () => {
-      if (scrollTimer !== null) {
-        window.clearTimeout(scrollTimer);
-      }
+      window.removeEventListener("hashchange", handleHashChange);
       if (tick) {
         gsap.ticker.remove(tick);
       }
