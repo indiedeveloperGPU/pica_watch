@@ -7,44 +7,125 @@ import Lenis from "lenis";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const PENDING_SCROLL_KEY = "pica_scroll_target";
+
+/**
+ * Prenota uno scroll verso una sezione dopo la navigazione verso un'altra pagina,
+ * mantenendo l'URL nella barra degli indirizzi completamente pulito (senza #hash).
+ */
+export function queueSectionScroll(sectionId: string): void {
+  try {
+    window.sessionStorage.setItem(PENDING_SCROLL_KEY, sectionId);
+  } catch {
+    // Fallback silenzioso se sessionStorage non è disponibile
+  }
+}
+
 interface UseSmoothScrollOptions {
   paused?: boolean;
 }
 
 /**
  * Gestisce Lenis smooth scrolling sincronizzato con GSAP ScrollTrigger,
- * rispettando prefers-reduced-motion, gesture touch native e pausa modali.
+ * supporta lo scroll cross-page senza hash nell'URL e pulisce eventuali #hash.
  */
 export function useSmoothScroll({ paused = false }: UseSmoothScrollOptions = {}) {
   const lenisRef = useRef<Lenis | null>(null);
+
+  const scrollToSection = useCallback((sectionId: string) => {
+    if (sectionId === "top") {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0);
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    const target = document.getElementById(sectionId);
+    if (!target) return;
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { offset: -20 });
+    } else {
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (prefersReduced) return;
 
-    const lenis = new Lenis({
-      duration: 1.05,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      syncTouch: false,
-      touchMultiplier: 1,
-    });
+    let lenis: Lenis | null = null;
+    let tick: ((time: number) => void) | null = null;
 
-    lenisRef.current = lenis;
-    lenis.on("scroll", ScrollTrigger.update);
+    if (!prefersReduced) {
+      lenis = new Lenis({
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        syncTouch: false,
+        touchMultiplier: 1,
+      });
 
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
-    };
+      lenisRef.current = lenis;
+      lenis.on("scroll", ScrollTrigger.update);
 
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+      tick = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    // Gestisce eventuale target cross-page prenotato o hash diretto nell'URL (e lo rimuove dalla barra)
+    let pendingTarget: string | null = null;
+    try {
+      pendingTarget = window.sessionStorage.getItem(PENDING_SCROLL_KEY);
+      if (pendingTarget) {
+        window.sessionStorage.removeItem(PENDING_SCROLL_KEY);
+      }
+    } catch {
+      pendingTarget = null;
+    }
+
+    if (window.location.hash) {
+      const hashId = window.location.hash.slice(1);
+      if (!pendingTarget && hashId) {
+        pendingTarget = hashId;
+      }
+      window.history.replaceState(
+        null,
+        "",
+        window.location.pathname + window.location.search
+      );
+    }
+
+    let scrollTimer: number | null = null;
+    if (pendingTarget) {
+      const targetId = pendingTarget;
+      scrollTimer = window.setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
+        if (lenisRef.current) {
+          lenisRef.current.scrollTo(el, { offset: -20 });
+        } else {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }, 120);
+    }
 
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      if (scrollTimer !== null) {
+        window.clearTimeout(scrollTimer);
+      }
+      if (tick) {
+        gsap.ticker.remove(tick);
+      }
+      if (lenis) {
+        lenis.destroy();
+      }
       lenisRef.current = null;
     };
   }, []);
@@ -58,16 +139,6 @@ export function useSmoothScroll({ paused = false }: UseSmoothScrollOptions = {})
       lenis.start();
     }
   }, [paused]);
-
-  const scrollToSection = useCallback((sectionId: string) => {
-    const target = document.getElementById(sectionId);
-    if (!target) return;
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: -20 });
-    } else {
-      target.scrollIntoView({ behavior: "smooth" });
-    }
-  }, []);
 
   return { scrollToSection };
 }

@@ -127,7 +127,8 @@ export const SPECIAL_EDITION_CONTENT = {
   coupletBottom: "Il linguaggio cambia.",
   closingLine: "Arte da indossare. Tempo da vivere.",
   ctaLabel: "Scopri le Special Edition",
-  ctaHref: "/collezione#special-edition",
+  ctaHref: "/collezione",
+  ctaTargetSection: "special-edition",
   leftImage: {
     src: "/editorial/special-sinistra.webp",
     alt: "PICA Special Edition — Quadrante Re di Denari",

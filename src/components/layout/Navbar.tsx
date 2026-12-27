@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { PicaLogo } from "@/components/brand/PicaLogo";
 import { CONTACTS_CONTENT } from "@/content/contacts";
+import { queueSectionScroll } from "@/hooks/useSmoothScroll";
 import { buildWhatsappUrl } from "@/lib/validation";
 
 export type PublicRoutePath = "/" | "/collezione" | "/chi-siamo";
@@ -29,21 +30,6 @@ export function Navbar({
 
   const isHome = activePath === "/";
 
-  const handleAnchorClick = (
-    event: React.MouseEvent<HTMLAnchorElement>,
-    id: string,
-    onlyOnHome: boolean
-  ) => {
-    setMobileOpen(false);
-    if (onlyOnHome && !isHome) {
-      return;
-    }
-    if (onNavigate) {
-      event.preventDefault();
-      onNavigate(id);
-    }
-  };
-
   return (
     <header className="fixed inset-x-0 top-0 z-40 px-4 pt-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
@@ -52,10 +38,13 @@ export function Navbar({
           className="liquid-glass-pill flex items-center justify-between rounded-full px-4 py-2.5 sm:px-6"
         >
           {isHome ? (
-            <a
-              href="#top"
-              onClick={(e) => handleAnchorClick(e, "top", true)}
-              className="group flex items-center gap-3 focus:outline-none"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                onNavigate?.("top");
+              }}
+              className="group flex cursor-pointer items-center gap-3 focus:outline-none"
               aria-label="PICA — Torna in cima"
             >
               <PicaLogo
@@ -66,7 +55,7 @@ export function Navbar({
               <span className="font-serif text-lg font-medium uppercase tracking-[0.34em] text-[#F4F5F7] transition-colors group-hover:text-[#E5C77B] sm:text-xl">
                 PICA
               </span>
-            </a>
+            </button>
           ) : (
             <Link
               href="/"
@@ -87,16 +76,17 @@ export function Navbar({
           {/* Desktop links */}
           <div className="hidden items-center gap-7 md:flex">
             {isHome ? (
-              <a
-                href="#maison"
-                onClick={(e) => handleAnchorClick(e, "maison", true)}
-                className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
+              <button
+                type="button"
+                onClick={() => onNavigate?.("maison")}
+                className="cursor-pointer text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
               >
                 Maison
-              </a>
+              </button>
             ) : (
               <Link
-                href="/#maison"
+                href="/"
+                onClick={() => queueSectionScroll("maison")}
                 className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
               >
                 Maison
@@ -127,13 +117,13 @@ export function Navbar({
               Chi Siamo
             </Link>
 
-            <a
-              href="#contatti"
-              onClick={(e) => handleAnchorClick(e, "contatti", false)}
-              className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
+            <button
+              type="button"
+              onClick={() => onNavigate?.("contatti")}
+              className="cursor-pointer text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
             >
               Contatti
-            </a>
+            </button>
           </div>
 
           {/* Right CTA & Mobile menu toggle */}
@@ -166,17 +156,23 @@ export function Navbar({
           <div className="liquid-glass mt-2.5 rounded-3xl p-4 md:hidden">
             <div className="flex flex-col gap-1">
               {isHome ? (
-                <a
-                  href="#maison"
-                  onClick={(e) => handleAnchorClick(e, "maison", true)}
-                  className="rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    onNavigate?.("maison");
+                  }}
+                  className="rounded-2xl px-4 py-3 text-left text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
                 >
                   Maison
-                </a>
+                </button>
               ) : (
                 <Link
-                  href="/#maison"
-                  onClick={() => setMobileOpen(false)}
+                  href="/"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    queueSectionScroll("maison");
+                  }}
                   className="rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
                 >
                   Maison
@@ -207,13 +203,16 @@ export function Navbar({
                 Chi Siamo
               </Link>
 
-              <a
-                href="#contatti"
-                onClick={(e) => handleAnchorClick(e, "contatti", false)}
-                className="rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onNavigate?.("contatti");
+                }}
+                className="rounded-2xl px-4 py-3 text-left text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
               >
                 Contatti
-              </a>
+              </button>
             </div>
           </div>
         ) : null}

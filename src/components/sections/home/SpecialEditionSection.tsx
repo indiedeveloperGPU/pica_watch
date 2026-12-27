@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { SPECIAL_EDITION_CONTENT } from "@/content/home";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { queueSectionScroll } from "@/hooks/useSmoothScroll";
 
 export function SpecialEditionSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -88,6 +89,9 @@ export function SpecialEditionSection() {
 
               <Link
                 href={SPECIAL_EDITION_CONTENT.ctaHref}
+                onClick={() =>
+                  queueSectionScroll(SPECIAL_EDITION_CONTENT.ctaTargetSection)
+                }
                 className="liquid-glass-gold-cta group mt-6 inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FCF0CA]"
               >
                 <span>{SPECIAL_EDITION_CONTENT.ctaLabel}</span>
