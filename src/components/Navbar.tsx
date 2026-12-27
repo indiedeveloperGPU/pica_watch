@@ -86,6 +86,23 @@ export function Navbar({
           <div className="hidden items-center gap-7 md:flex">
             {isHome ? (
               <a
+                href="#maison"
+                onClick={(e) => handleAnchorClick(e, "maison", true)}
+                className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
+              >
+                Maison
+              </a>
+            ) : (
+              <Link
+                href="/#maison"
+                className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
+              >
+                Maison
+              </Link>
+            )}
+
+            {isHome ? (
+              <a
                 href="#collezione"
                 onClick={(e) => handleAnchorClick(e, "collezione", true)}
                 className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
@@ -112,23 +129,6 @@ export function Navbar({
             >
               Chi Siamo
             </Link>
-
-            {isHome ? (
-              <a
-                href="#maison"
-                onClick={(e) => handleAnchorClick(e, "maison", true)}
-                className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
-              >
-                Maison
-              </a>
-            ) : (
-              <Link
-                href="/#maison"
-                className="text-xs font-medium uppercase tracking-[0.22em] text-[#C9CFD8] transition-colors duration-200 hover:text-[#E5C77B]"
-              >
-                Maison
-              </Link>
-            )}
 
             <a
               href="#contatti"
@@ -170,6 +170,24 @@ export function Navbar({
             <div className="flex flex-col gap-1">
               {isHome ? (
                 <a
+                  href="#maison"
+                  onClick={(e) => handleAnchorClick(e, "maison", true)}
+                  className="rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
+                >
+                  Maison
+                </a>
+              ) : (
+                <Link
+                  href="/#maison"
+                  onClick={() => setMobileOpen(false)}
+                  className="rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
+                >
+                  Maison
+                </Link>
+              )}
+
+              {isHome ? (
+                <a
                   href="#collezione"
                   onClick={(e) => handleAnchorClick(e, "collezione", true)}
                   className="rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
@@ -197,24 +215,6 @@ export function Navbar({
               >
                 Chi Siamo
               </Link>
-
-              {isHome ? (
-                <a
-                  href="#maison"
-                  onClick={(e) => handleAnchorClick(e, "maison", true)}
-                  className="rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
-                >
-                  Maison
-                </a>
-              ) : (
-                <Link
-                  href="/#maison"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-2xl px-4 py-3 text-xs font-medium uppercase tracking-[0.24em] text-[#C9CFD8] transition-colors hover:bg-white/5 hover:text-[#E5C77B]"
-                >
-                  Maison
-                </Link>
-              )}
 
               <a
                 href="#contatti"

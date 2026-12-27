@@ -194,7 +194,7 @@ export function HeroDialVault({
     <section
       id="top"
       ref={sectionRef}
-      className="relative z-10 flex min-h-screen items-center px-4 pb-16 pt-28 sm:px-6 lg:px-8 lg:pb-24 lg:pt-32"
+      className="relative z-10 flex min-h-[86vh] items-center px-4 pb-12 pt-28 sm:px-6 lg:px-8 lg:pb-16 lg:pt-32"
     >
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
         {/* Colonna Editoriale Sinistra */}

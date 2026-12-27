@@ -6,7 +6,7 @@ import { ArrowLeft, ArrowRight, MessageCircle } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { MaisonFooterSection } from "@/components/MaisonFooterSection";
+import { ConciergeFooter } from "@/components/MaisonFooterSection";
 import { MarbleBackground } from "@/components/MarbleBackground";
 import { Navbar } from "@/components/Navbar";
 import { PicaLogo } from "@/components/PicaLogo";
@@ -389,7 +389,7 @@ export function ChiSiamoClient({ settings }: ChiSiamoClientProps) {
         </div>
       </main>
 
-      <MaisonFooterSection settings={settings} showMaisonSection={false} />
+      <ConciergeFooter settings={settings} />
     </div>
   );
 }

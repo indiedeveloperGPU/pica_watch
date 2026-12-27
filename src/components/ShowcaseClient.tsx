@@ -6,7 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { GallerySection } from "@/components/GallerySection";
 import { HeroDialVault } from "@/components/HeroDialVault";
-import { MaisonFooterSection } from "@/components/MaisonFooterSection";
+import { ConciergeFooter, MaisonSection } from "@/components/MaisonFooterSection";
 import { MarbleBackground } from "@/components/MarbleBackground";
 import { MicroIntro } from "@/components/MicroIntro";
 import { Navbar } from "@/components/Navbar";
@@ -113,12 +113,14 @@ export function ShowcaseClient({ catalog }: ShowcaseClientProps) {
           onExploreCollection={() => scrollToSection("collezione")}
         />
 
+        <MaisonSection />
+
         <GallerySection
           watches={visibleWatches}
           onSelectWatch={setSelectedWatch}
         />
 
-        <MaisonFooterSection settings={catalog.settings} />
+        <ConciergeFooter settings={catalog.settings} />
       </main>
 
       <QuickViewModal
