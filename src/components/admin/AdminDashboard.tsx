@@ -565,11 +565,11 @@ export function AdminDashboard({
                     htmlFor="settings-hero-subtitle"
                     className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8BFC9]"
                   >
-                    Sottotitolo Hero
+                    Testo Editoriale Hero (usa una riga vuota tra i paragrafi)
                   </label>
                   <textarea
                     id="settings-hero-subtitle"
-                    rows={2}
+                    rows={6}
                     value={settingsForm.heroSubtitle}
                     onChange={(e) =>
                       setSettingsForm((prev) => ({
@@ -577,7 +577,7 @@ export function AdminDashboard({
                         heroSubtitle: e.target.value,
                       }))
                     }
-                    className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] focus:border-[#D4AF6A]/70 focus:outline-none"
+                    className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm leading-relaxed text-[#F4F5F7] focus:border-[#D4AF6A]/70 focus:outline-none"
                   />
                 </div>
 

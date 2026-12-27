@@ -54,7 +54,7 @@ export const watchItemSchema = z.object({
 
 export const siteSettingsSchema = z.object({
   heroPayoff: z.string().trim().min(1).max(160),
-  heroSubtitle: z.string().trim().max(320).default(""),
+  heroSubtitle: z.string().trim().max(1200).default(""),
   whatsappNumber: z.string().trim().max(64).default(""),
   email: z
     .string()

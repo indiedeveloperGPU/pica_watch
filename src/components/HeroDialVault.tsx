@@ -212,14 +212,35 @@ export function HeroDialVault({
           </h1>
 
           {settings.heroSubtitle ? (
-            <p className="mt-5 max-w-xl text-sm leading-relaxed text-[#B2B8C2] sm:text-base">
-              {settings.heroSubtitle}
-            </p>
+            <div className="mt-5 max-w-xl space-y-3">
+              {settings.heroSubtitle
+                .split(/\n{2,}/)
+                .map((paragraph) => paragraph.trim())
+                .filter(Boolean)
+                .map((paragraph, idx, arr) => {
+                  const isLead = idx === 0 && arr.length > 1;
+                  const isClosing = idx === arr.length - 1 && arr.length > 1;
+                  return (
+                    <p
+                      key={idx}
+                      className={
+                        isLead
+                          ? "whitespace-pre-line font-serif text-lg leading-snug text-[#ECE2C6] sm:text-[1.3rem]"
+                          : isClosing
+                          ? "whitespace-pre-line font-serif text-base italic leading-relaxed text-[#E5C77B] sm:text-lg"
+                          : "whitespace-pre-line text-sm leading-relaxed text-[#B6BCC7] sm:text-[0.95rem]"
+                      }
+                    >
+                      {paragraph}
+                    </p>
+                  );
+                })}
+            </div>
           ) : null}
 
           {/* Scheda quadrante attivo + selettore Dial Morph */}
           {activeWatch ? (
-            <div className="liquid-glass mt-8 w-full rounded-3xl p-5 sm:p-6">
+            <div className="liquid-glass mt-7 w-full rounded-3xl p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#8E95A2]">
