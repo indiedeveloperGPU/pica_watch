@@ -58,35 +58,50 @@ export function CollectionBannerSection({
             aria-label="Apri la pagina dedicata alla Collezione PICA"
             className="group relative block overflow-hidden rounded-[24px] border border-white/14 bg-[#07080A] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.92)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF6A]"
           >
-            <img
-              src="/editorial/collezione-banner.webp"
-              alt="Collezione PICA — Cinque segnatempo rettangolari con quadranti nero, rubino, avorio, smeraldo e zaffiro"
-              width={1024}
-              height={425}
-              loading="lazy"
-              decoding="async"
-              className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-            />
+            <div className="relative overflow-hidden">
+              <img
+                src="/editorial/collezione-banner.webp"
+                alt="Collezione PICA — Cinque segnatempo rettangolari con quadranti nero, rubino, avorio, smeraldo e zaffiro"
+                width={1024}
+                height={425}
+                loading="lazy"
+                decoding="async"
+                className="w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              />
 
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent"
-            />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent md:from-black/65 md:via-black/10"
+              />
+
+              {/* Overlay pillole SOLO su Tablet/Desktop (su mobile non coprono i 5 orologi) */}
+              <div className="absolute inset-x-6 bottom-5 z-10 hidden items-center justify-between gap-3 md:flex">
+                <span className="rounded-full border border-white/15 bg-black/55 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.24em] text-[#E5E8EE] backdrop-blur-md">
+                  PICA · Galleria Completa
+                </span>
+
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-black/60 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5E1A6] backdrop-blur-md transition-colors group-hover:border-[#E5C77B] group-hover:bg-[#D4AF6A]/22">
+                  <span>Vedi tutti i modelli</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
+              </div>
+            </div>
+
+            {/* Barra compatta SOTTO la foto su Mobile così i 5 quadranti restano 100% visibili */}
+            <div className="flex items-center justify-between gap-2 border-t border-white/10 bg-[#0A0B0E]/90 px-3.5 py-2.5 md:hidden">
+              <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#A8AFBC]">
+                PICA · Galleria
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#F5E1A6]">
+                <span>Vedi tutti i modelli</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#E5C77B]" />
+              </span>
+            </div>
+
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 rounded-[24px] ring-1 ring-inset ring-white/14"
             />
-
-            <div className="absolute inset-x-4 bottom-4 z-10 flex items-center justify-between gap-3 sm:inset-x-6 sm:bottom-5">
-              <span className="rounded-full border border-white/15 bg-black/55 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.24em] text-[#E5E8EE] backdrop-blur-md">
-                PICA · Galleria Completa
-              </span>
-
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#D4AF6A]/45 bg-black/60 px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#F5E1A6] backdrop-blur-md transition-colors group-hover:border-[#E5C77B] group-hover:bg-[#D4AF6A]/22">
-                <span>Vedi tutti i modelli</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </span>
-            </div>
           </Link>
         </div>
       </div>
