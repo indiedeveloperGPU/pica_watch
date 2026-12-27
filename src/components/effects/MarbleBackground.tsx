@@ -68,7 +68,7 @@ export function MarbleBackground({ accentColor }: MarbleBackgroundProps) {
         ),
       },
       uTime: { value: 0 },
-      uMouse: { value: new THREE.Vector2(0.32, 0.72) },
+      uMouse: { value: new THREE.Vector2(0.5, 0.5) },
       uScroll: { value: window.scrollY || 0 },
       uAccentColor: { value: currentAccent },
       uReducedMotion: { value: reducedMotion ? 1.0 : 0.0 },
@@ -85,7 +85,7 @@ export function MarbleBackground({ accentColor }: MarbleBackgroundProps) {
 
     scene.add(new THREE.Mesh(geometry, material));
 
-    const targetMouse = new THREE.Vector2(0.32, 0.72);
+    const targetMouse = new THREE.Vector2(0.5, 0.5);
     let targetScroll = window.scrollY || 0;
     let rafId = 0;
     let isRunning = false;
