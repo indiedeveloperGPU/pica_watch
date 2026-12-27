@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDown, ChevronLeft, ChevronRight, Sparkles } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { formatPriceDisplay } from "@/lib/validation";
 import type { SiteSettings, WatchItem } from "@/types/catalog";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -238,69 +237,8 @@ export function HeroDialVault({
             </div>
           ) : null}
 
-          {/* Scheda quadrante attivo + selettore Dial Morph */}
-          {activeWatch ? (
-            <div className="liquid-glass mt-7 w-full rounded-3xl p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#8E95A2]">
-                    Quadrante in Teca · {String(safeIndex + 1).padStart(2, "0")}/
-                    {String(featured.length).padStart(2, "0")}
-                  </p>
-                  <h2 className="mt-1 font-serif text-2xl font-medium text-[#F5F6F8] sm:text-[1.7rem]">
-                    {activeWatch.dialName}
-                  </h2>
-                  <p className="text-xs tracking-[0.14em] text-[#A4ABB6] uppercase">
-                    {activeWatch.modelName}
-                  </p>
-                </div>
-
-                <div className="text-right">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[#D5DBE4]">
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: activeWatch.accentColor }}
-                    />
-                    {activeWatch.status}
-                  </span>
-                  <p className="mt-2 font-serif text-xl font-medium text-[#E5C77B]">
-                    {formatPriceDisplay(activeWatch.price)}
-                  </p>
-                </div>
-              </div>
-
-              {/* Pill selectors per Dial Morph istantaneo */}
-              {featured.length > 1 ? (
-                <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
-                  {featured.map((item, idx) => {
-                    const isSelected = idx === safeIndex;
-                    return (
-                      <button
-                        key={item.id}
-                        type="button"
-                        onClick={() => switchToIndex(idx, true)}
-                        aria-pressed={isSelected}
-                        className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs transition-all duration-300 ${
-                          isSelected
-                            ? "border border-[#E5C77B]/60 bg-[#D4AF6A]/18 text-[#FAF0D2] shadow-[0_0_24px_-6px_rgba(212,175,106,0.55)]"
-                            : "border border-white/10 bg-white/[0.03] text-[#A8AFBC] hover:border-white/25 hover:text-white"
-                        }`}
-                      >
-                        <span
-                          className="h-2 w-2 rounded-full"
-                          style={{ backgroundColor: item.accentColor }}
-                        />
-                        <span>{item.dialName}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-              ) : null}
-            </div>
-          ) : null}
-
           {/* Azioni principali */}
-          <div className="mt-7 flex flex-wrap items-center gap-3.5">
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
             {activeWatch ? (
               <button
                 type="button"
@@ -441,12 +379,12 @@ export function HeroDialVault({
 
               {/* Controlli rapidi sotto la teca */}
               {featured.length > 1 ? (
-                <div className="mt-3 flex items-center justify-between px-1.5">
-                  <span className="text-[10px] uppercase tracking-[0.22em] text-[#9097A4]">
-                    Scorri o seleziona quadrante
+                <div className="mt-3 flex items-center justify-between gap-3 px-1.5">
+                  <span className="truncate font-serif text-base text-[#EAECEF]">
+                    {activeWatch?.dialName || "Collezione PICA"}
                   </span>
 
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex shrink-0 items-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => switchToIndex(safeIndex - 1, true)}
