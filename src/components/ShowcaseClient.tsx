@@ -13,6 +13,7 @@ import { MarbleBackground } from "@/components/MarbleBackground";
 import { MicroIntro } from "@/components/MicroIntro";
 import { Navbar } from "@/components/Navbar";
 import { QuickViewModal } from "@/components/QuickViewModal";
+import { SpecialEditionSection } from "@/components/SpecialEditionSection";
 import type { CatalogData, WatchItem } from "@/types/catalog";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -121,6 +122,8 @@ export function ShowcaseClient({ catalog }: ShowcaseClientProps) {
         <CraftDetailsSection />
 
         <CollectionBannerSection watchCount={visibleWatches.length} />
+
+        <SpecialEditionSection />
 
         <ConciergeFooter settings={catalog.settings} />
       </main>
