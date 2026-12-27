@@ -3,13 +3,13 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Compass,
-  Gem,
+  Clock,
   Instagram,
+  Layers,
   Lock,
   Mail,
   MessageCircle,
-  Sparkles,
+  RectangleVertical,
 } from "lucide-react";
 import { PicaLogo } from "@/components/PicaLogo";
 import { buildWhatsappUrl } from "@/lib/validation";
@@ -22,22 +22,25 @@ interface MaisonFooterSectionProps {
 
 const PILLARS = [
   {
-    icon: Sparkles,
+    icon: RectangleVertical,
     roman: "I",
-    title: "Identità del Quadrante",
-    body: "Ogni segnatempo PICA nasce intorno al suo quadrante: cromie laccate, smalti e grafiche d'archivio studiati per dialogare con la geometria rettangolare della cassa.",
+    eyebrow: "LA FORMA",
+    title: "Una geometria che appartiene alla storia.",
+    body: "Il rettangolo è una delle espressioni più iconiche dell’orologeria classica. PICA ne reinterpreta le proporzioni con uno sguardo contemporaneo, italiano, essenziale.",
   },
   {
-    icon: Gem,
+    icon: Clock,
     roman: "II",
-    title: "Selezione Curata",
-    body: "Piccole serie curate pezzo per pezzo, casse in finitura oro lucido e cinturini in pelle nera dal taglio sartoriale. Nessuna produzione massiva.",
+    eyebrow: "IL MOVIMENTO",
+    title: "La precisione, nascosta.",
+    body: "Nel cuore di ogni PICA, un movimento al quarzo: affidabile, preciso, discreto. Una scelta tecnica al servizio di ciò che conta davvero: il tempo.",
   },
   {
-    icon: Compass,
+    icon: Layers,
     roman: "III",
-    title: "Consulenza Privata",
-    body: "Un dialogo diretto e riservato con la Maison per scegliere il quadrante ideale, verificarne la disponibilità immediata o riservare un'edizione su richiesta.",
+    eyebrow: "LA MATERIA",
+    title: "Pelle, acciaio, proporzione.",
+    body: "Acciaio inossidabile e pelle selezionata definiscono ogni PICA. Materie scelte per accompagnare il tempo e valorizzare una forma costruita sull’equilibrio dei dettagli.",
   },
 ] as const;
 
@@ -86,7 +89,7 @@ export function MaisonFooterSection({
                 const Icon = pillar.icon;
                 return (
                   <article
-                    key={pillar.title}
+                    key={pillar.eyebrow}
                     className="liquid-glass flex flex-col justify-between rounded-[28px] p-6 sm:p-7"
                   >
                     <div>
@@ -99,10 +102,14 @@ export function MaisonFooterSection({
                         </span>
                       </div>
 
-                      <h3 className="mt-6 font-serif text-2xl font-medium text-[#F5F6F8]">
+                      <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#D4AF6A]">
+                        {pillar.eyebrow}
+                      </p>
+
+                      <h3 className="mt-2 font-serif text-2xl font-medium leading-snug text-[#F5F6F8]">
                         {pillar.title}
                       </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#A7AEB9]">
+                      <p className="mt-3.5 text-sm leading-relaxed text-[#B0B7C2]">
                         {pillar.body}
                       </p>
                     </div>
