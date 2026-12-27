@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" fill="none">
+  <defs>
+    <linearGradient id="picaIconBg" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D0E11"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </linearGradient>
+    <linearGradient id="picaIconGold" x1="16" y1="24" x2="164" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E2A4"/>
+      <stop offset="32%" stop-color="#D9B56B"/>
+      <stop offset="68%" stop-color="#B08942"/>
+      <stop offset="100%" stop-color="#E7CA82"/>
+    </linearGradient>
+  </defs>
+  <rect width="180" height="180" rx="38" fill="url(#picaIconBg)"/>
+  <rect x="2" y="2" width="176" height="176" rx="36" stroke="#D4AF6A" stroke-opacity="0.22" stroke-width="2"/>
+  <g transform="translate(24 37)">
+    <polygon points="2,2 72,39 85,55.5 8,105 48,56" fill="url(#picaIconGold)"/>
+    <polygon points="79,36 130,11 90,51" fill="url(#picaIconGold)"/>
+    <polygon points="65,77 88.5,62 103,77" fill="url(#picaIconGold)"/>
+  </g>
+</svg>

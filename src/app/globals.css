@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+:root {
+  --pica-obsidian: #060607;
+  --pica-obsidian-elevated: #0b0c0e;
+  --pica-glass-bg: rgba(18, 20, 24, 0.55);
+  --pica-glass-bg-strong: rgba(14, 16, 20, 0.76);
+  --pica-titanium: #c9cfd8;
+  --pica-titanium-muted: #7e8591;
+  --pica-gold: #d4af6a;
+  --pica-gold-bright: #e5c77b;
+}
+
+@theme inline {
+  --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html {
+  background-color: var(--pica-obsidian);
+  color: #f4f5f7;
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--pica-obsidian);
+  color: #f4f5f7;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+::selection {
+  background-color: rgba(212, 175, 106, 0.28);
+  color: #fff6e0;
+}
+
+/* ==========================================================================
+   APPLE LIQUID GLASS — 2026 DARK LUXURY MATERIAL SYSTEM
+   ========================================================================== */
+
+.liquid-glass {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(28, 31, 38, 0.58) 0%,
+    rgba(14, 16, 20, 0.52) 55%,
+    rgba(10, 11, 14, 0.66) 100%
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid rgba(201, 207, 216, 0.14);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 0 0 rgba(201, 207, 216, 0.05),
+    0 24px 64px -20px rgba(0, 0, 0, 0.78);
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(229, 233, 240, 0.34) 0%,
+    rgba(212, 175, 106, 0.22) 28%,
+    rgba(126, 133, 145, 0.06) 65%,
+    rgba(201, 207, 216, 0.18) 100%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.liquid-glass-pill {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(30, 33, 40, 0.62) 0%,
+    rgba(15, 17, 21, 0.62) 100%
+  );
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(201, 207, 216, 0.16);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 12px 32px -12px rgba(0, 0, 0, 0.7);
+}
+
+.liquid-glass-gold-cta {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(229, 199, 123, 0.22) 0%,
+    rgba(212, 175, 106, 0.12) 50%,
+    rgba(24, 22, 18, 0.72) 100%
+  );
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(229, 199, 123, 0.42);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 244, 214, 0.34),
+    0 14px 36px -14px rgba(212, 175, 106, 0.35);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    box-shadow 240ms ease,
+    background-color 240ms ease;
+}
+
+.liquid-glass-gold-cta:hover {
+  border-color: rgba(242, 218, 154, 0.72);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 248, 224, 0.5),
+    0 18px 42px -12px rgba(212, 175, 106, 0.46);
+  transform: translateY(-1px);
+}
+
+.liquid-glass-modal {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(22, 24, 30, 0.84) 0%,
+    rgba(10, 11, 14, 0.88) 100%
+  );
+  backdrop-filter: blur(30px) saturate(165%);
+  -webkit-backdrop-filter: blur(30px) saturate(165%);
+  border: 1px solid rgba(201, 207, 216, 0.18);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    0 40px 100px -20px rgba(0, 0, 0, 0.92);
+}
+
+/* Fallback CSS elegante per marmo Nero Marquina se WebGL non è disponibile */
+.marble-fallback-bg {
+  background-color: #060607;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.08) 0%, transparent 44%),
+    linear-gradient(125deg, transparent 34%, rgba(255, 255, 255, 0.04) 34.3%, transparent 34.8%),
+    linear-gradient(48deg, transparent 62%, rgba(255, 255, 255, 0.03) 62.2%, transparent 62.7%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 260px 260px, 260px 260px;
+}
+
+/* Vignettatura soffusa che fonde le foto 1:1 studio nell'estetica dark */
+.watch-vignette {
+  background: radial-gradient(
+    circle at 50% 44%,
+    rgba(6, 6, 7, 0) 46%,
+    rgba(6, 6, 7, 0.26) 72%,
+    rgba(6, 6, 7, 0.82) 100%
+  );
+}
+
+/* Effetto fascio di luce zaffiro per la transizione Dial Morph */
+@keyframes dialBeamSweep {
+  0% {
+    transform: translateX(-125%) skewX(-20deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(145%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.dial-beam-sweep {
+  animation: dialBeamSweep 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Transizione iris per la rivelazione del nuovo quadrante */
+@keyframes dialIrisReveal {
+  0% {
+    clip-path: circle(8% at 50% 44%);
+    filter: brightness(1.18) contrast(1.06);
+  }
+  100% {
+    clip-path: circle(105% at 50% 44%);
+    filter: brightness(1) contrast(1);
+  }
+}
+
+.dial-iris-reveal {
+  animation: dialIrisReveal 640ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.text-gold-gradient {
+  background: linear-gradient(120deg, #f6e4aa 0%, #d4af6a 45%, #e8ce89 75%, #b58d46 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-titanium-gradient {
+  background: linear-gradient(180deg, #f3f5f8 0%, #c9cfd8 55%, #89919d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Scrollbar discreta */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060607;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(201, 207, 216, 0.2);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 106, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dial-beam-sweep,
+  .dial-iris-reveal {
+    animation: none !important;
+  }
+}
