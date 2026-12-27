@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
+import { CraftDetailsSection } from "@/components/CraftDetailsSection";
 import { EleganceSection } from "@/components/EleganceSection";
 import { GallerySection } from "@/components/GallerySection";
 import { HeroDialVault } from "@/components/HeroDialVault";
@@ -117,6 +118,8 @@ export function ShowcaseClient({ catalog }: ShowcaseClientProps) {
         <MaisonSection />
 
         <EleganceSection />
+
+        <CraftDetailsSection />
 
         <GallerySection
           watches={visibleWatches}
