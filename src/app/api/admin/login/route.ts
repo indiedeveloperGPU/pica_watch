@@ -15,10 +15,7 @@ import { loginRequestSchema } from "@/lib/validation";
 export async function POST(request: NextRequest) {
   if (!isAuthConfigured()) {
     return NextResponse.json(
-      {
-        error:
-          "Autenticazione non configurata sul server. Imposta ADMIN_PASSWORD e JWT_SECRET.",
-      },
+      { error: "Servizio momentaneamente non disponibile." },
       { status: 503 }
     );
   }
@@ -62,7 +59,7 @@ export async function POST(request: NextRequest) {
     const delayMs = Math.min(350 * failures, 2000);
     await new Promise((resolve) => setTimeout(resolve, delayMs));
     return NextResponse.json(
-      { error: "Password non corretta." },
+      { error: "Codice di accesso non valido." },
       { status: 401 }
     );
   }

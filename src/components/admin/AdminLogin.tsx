@@ -43,35 +43,35 @@ export function AdminLogin() {
           <p className="mt-4 font-serif text-2xl font-medium uppercase tracking-[0.34em] text-[#F5F6F8]">
             PICA
           </p>
-          <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.26em] text-[#98A0AE]">
-            Area Riservata · Gestione Catalogo
+          <p className="mt-1.5 text-[11px] font-medium uppercase tracking-[0.28em] text-[#98A0AE]">
+            Accesso Privato
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">
           <div>
             <label
-              htmlFor="admin-password"
+              htmlFor="access-code"
               className="mb-2 block text-[11px] font-medium uppercase tracking-[0.22em] text-[#B8BFC9]"
             >
-              Password Amministratore
+              Codice di Accesso
             </label>
             <div className="relative">
               <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#7E8591]" />
               <input
-                id="admin-password"
+                id="access-code"
                 type={showPassword ? "text" : "password"}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
                 required
-                placeholder="Inserisci la chiave di accesso"
+                placeholder="Inserisci il codice"
                 className="w-full rounded-2xl border border-white/14 bg-black/45 py-3.5 pl-11 pr-12 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
-                aria-label={showPassword ? "Nascondi password" : "Mostra password"}
+                aria-label={showPassword ? "Nascondi codice" : "Mostra codice"}
                 className="absolute right-3 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full text-[#8F96A3] hover:text-white"
               >
                 {showPassword ? (
@@ -103,7 +103,7 @@ export function AdminLogin() {
                 Verifica in corso...
               </>
             ) : (
-              "Accedi alla Dashboard"
+              "Accedi"
             )}
           </button>
         </form>
@@ -114,7 +114,7 @@ export function AdminLogin() {
             className="inline-flex items-center gap-2 text-xs tracking-[0.14em] text-[#98A0AE] transition-colors hover:text-[#E5C77B]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            Torna alla Vetrina PICA
+            Torna al sito
           </Link>
         </div>
       </div>
