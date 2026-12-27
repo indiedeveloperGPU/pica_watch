@@ -1,13 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { Compass, Gem, Instagram, Lock, Mail, MessageCircle, Sparkles } from "lucide-react";
+import {
+  ArrowRight,
+  Compass,
+  Gem,
+  Instagram,
+  Lock,
+  Mail,
+  MessageCircle,
+  Sparkles,
+} from "lucide-react";
 import { PicaLogo } from "@/components/PicaLogo";
 import { buildWhatsappUrl } from "@/lib/validation";
 import type { SiteSettings } from "@/types/catalog";
 
 interface MaisonFooterSectionProps {
   settings: SiteSettings;
+  showMaisonSection?: boolean;
 }
 
 const PILLARS = [
@@ -31,7 +41,10 @@ const PILLARS = [
   },
 ] as const;
 
-export function MaisonFooterSection({ settings }: MaisonFooterSectionProps) {
+export function MaisonFooterSection({
+  settings,
+  showMaisonSection = true,
+}: MaisonFooterSectionProps) {
   const whatsappHref = buildWhatsappUrl(
     settings.whatsappNumber,
     "Buongiorno Maison PICA, vorrei entrare in contatto con il concierge."
@@ -40,56 +53,68 @@ export function MaisonFooterSection({ settings }: MaisonFooterSectionProps) {
   return (
     <div className="relative z-10">
       {/* Sezione Essenza / Maison */}
-      <section
-        id="maison"
-        className="scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
-      >
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-10 max-w-2xl">
-            <div className="mb-3 inline-flex items-center gap-3">
-              <span className="h-px w-8 bg-gradient-to-r from-[#D4AF6A] to-transparent" />
-              <span className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#D4AF6A]">
-                L&apos;Essenza della Maison
-              </span>
-            </div>
-            <h2 className="font-serif text-3xl font-medium tracking-[-0.01em] text-[#F5F6F8] sm:text-5xl">
-              Rigore geometrico, luce sul polso.
-            </h2>
-          </div>
+      {showMaisonSection ? (
+        <section
+          id="maison"
+          className="scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+        >
+          <div className="mx-auto max-w-6xl">
+            <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <div className="mb-3 inline-flex items-center gap-3">
+                  <span className="h-px w-8 bg-gradient-to-r from-[#D4AF6A] to-transparent" />
+                  <span className="text-[11px] font-medium uppercase tracking-[0.3em] text-[#D4AF6A]">
+                    L&apos;Essenza della Maison
+                  </span>
+                </div>
+                <h2 className="font-serif text-3xl font-medium tracking-[-0.01em] text-[#F5F6F8] sm:text-5xl">
+                  Rigore geometrico, luce sul polso.
+                </h2>
+              </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
-            {PILLARS.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <article
-                  key={pillar.title}
-                  className="liquid-glass flex flex-col justify-between rounded-[28px] p-6 sm:p-7"
-                >
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[#D4AF6A]/30 bg-[#D4AF6A]/10 text-[#E5C77B]">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span className="font-serif text-xl tracking-[0.2em] text-[#7E8591]">
-                        {pillar.roman}
-                      </span>
+              <Link
+                href="/chi-siamo"
+                className="liquid-glass-pill group inline-flex w-fit items-center gap-2.5 rounded-full px-5 py-2.5 text-xs font-medium uppercase tracking-[0.2em] text-[#F2DC9F] transition-colors hover:border-[#D4AF6A]/55 hover:text-[#FFF3CF]"
+              >
+                <span>La storia di Angelo Pica</span>
+                <ArrowRight className="h-3.5 w-3.5 text-[#E5C77B] transition-transform duration-300 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
+              {PILLARS.map((pillar) => {
+                const Icon = pillar.icon;
+                return (
+                  <article
+                    key={pillar.title}
+                    className="liquid-glass flex flex-col justify-between rounded-[28px] p-6 sm:p-7"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-[#D4AF6A]/30 bg-[#D4AF6A]/10 text-[#E5C77B]">
+                          <Icon className="h-4 w-4" />
+                        </span>
+                        <span className="font-serif text-xl tracking-[0.2em] text-[#7E8591]">
+                          {pillar.roman}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-6 font-serif text-2xl font-medium text-[#F5F6F8]">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-relaxed text-[#A7AEB9]">
+                        {pillar.body}
+                      </p>
                     </div>
 
-                    <h3 className="mt-6 font-serif text-2xl font-medium text-[#F5F6F8]">
-                      {pillar.title}
-                    </h3>
-                    <p className="mt-3 text-sm leading-relaxed text-[#A7AEB9]">
-                      {pillar.body}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 h-px w-12 bg-gradient-to-r from-[#D4AF6A]/60 to-transparent" />
-                </article>
-              );
-            })}
+                    <div className="mt-6 h-px w-12 bg-gradient-to-r from-[#D4AF6A]/60 to-transparent" />
+                  </article>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* Footer Concierge */}
       <footer
@@ -165,13 +190,22 @@ export function MaisonFooterSection({ settings }: MaisonFooterSectionProps) {
                 </span>
               </div>
 
-              <Link
-                href="/admin"
-                className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#7E8591] transition-colors hover:text-[#D4AF6A]"
-              >
-                <Lock className="h-3 w-3" />
-                Area Riservata
-              </Link>
+              <div className="flex items-center gap-5">
+                <Link
+                  href="/chi-siamo"
+                  className="text-[11px] uppercase tracking-[0.2em] text-[#8E95A2] transition-colors hover:text-[#D4AF6A]"
+                >
+                  Chi Siamo
+                </Link>
+
+                <Link
+                  href="/admin"
+                  className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[#7E8591] transition-colors hover:text-[#D4AF6A]"
+                >
+                  <Lock className="h-3 w-3" />
+                  Area Riservata
+                </Link>
+              </div>
             </div>
           </div>
         </div>

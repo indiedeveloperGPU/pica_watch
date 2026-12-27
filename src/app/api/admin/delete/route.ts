@@ -44,6 +44,7 @@ async function handleDelete(request: NextRequest) {
       }
 
       revalidatePath("/");
+      revalidatePath("/chi-siamo");
       revalidatePath("/admin");
       return NextResponse.json({ ok: true, catalog: updated });
     } catch (error) {
