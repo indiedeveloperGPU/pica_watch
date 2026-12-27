@@ -9,9 +9,10 @@ export const DEFAULT_CATALOG: CatalogData = {
     heroPayoff: "Il Tempo, secondo PICA",
     heroSubtitle:
       "Ci sono oggetti che misurano il tempo.\nE altri che finiscono per raccontarlo.\n\nPICA nasce dalla visione di Angelo Pica e dalla sua passione per una delle forme più affascinanti dell’orologeria classica: l’orologio rettangolare.\n\nUna geometria essenziale, reinterpretata attraverso una sensibilità italiana fatta di proporzioni, equilibrio e discrezione.\n\nOrologi pensati non per seguire il tempo, ma per attraversarlo.",
-    whatsappNumber: "393331234567",
-    email: "concierge@picawatch.it",
-    instagramUrl: "https://instagram.com",
+    whatsappNumber: "+39 388 7976779",
+    phone: "+39 085 9118587",
+    email: "info@angelopica.com",
+    instagramUrl: "",
   },
   watches: [
     {

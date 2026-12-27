@@ -216,6 +216,7 @@ export function AdminDashboard({
           heroPayoff: settingsForm.heroPayoff.trim(),
           heroSubtitle: settingsForm.heroSubtitle.trim(),
           whatsappNumber: settingsForm.whatsappNumber.trim(),
+          phone: settingsForm.phone.trim(),
           email: settingsForm.email.trim(),
           instagramUrl: settingsForm.instagramUrl.trim(),
         },
@@ -587,7 +588,7 @@ export function AdminDashboard({
                       htmlFor="settings-whatsapp"
                       className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8BFC9]"
                     >
-                      Numero WhatsApp (formato internazionale)
+                      WhatsApp Direct Line
                     </label>
                     <input
                       id="settings-whatsapp"
@@ -599,20 +600,41 @@ export function AdminDashboard({
                           whatsappNumber: e.target.value,
                         }))
                       }
-                      placeholder="393331234567"
+                      placeholder="+39 388 7976779"
                       className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
                     />
-                    <p className="mt-1.5 text-[11px] text-[#838A97]">
-                      Prefisso internazionale senza simboli (es. 393331234567).
-                    </p>
                   </div>
 
+                  <div>
+                    <label
+                      htmlFor="settings-phone"
+                      className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8BFC9]"
+                    >
+                      Telefono (Phone)
+                    </label>
+                    <input
+                      id="settings-phone"
+                      type="text"
+                      value={settingsForm.phone}
+                      onChange={(e) =>
+                        setSettingsForm((prev) => ({
+                          ...prev,
+                          phone: e.target.value,
+                        }))
+                      }
+                      placeholder="+39 085 9118587"
+                      className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
                     <label
                       htmlFor="settings-email"
                       className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8BFC9]"
                     >
-                      Email Concierge
+                      E-Mail Ufficiale
                     </label>
                     <input
                       id="settings-email"
@@ -624,32 +646,32 @@ export function AdminDashboard({
                           email: e.target.value,
                         }))
                       }
-                      placeholder="concierge@picawatch.it"
+                      placeholder="info@angelopica.com"
                       className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
                     />
                   </div>
-                </div>
 
-                <div>
-                  <label
-                    htmlFor="settings-instagram"
-                    className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8BFC9]"
-                  >
-                    Link Instagram (opzionale)
-                  </label>
-                  <input
-                    id="settings-instagram"
-                    type="url"
-                    value={settingsForm.instagramUrl}
-                    onChange={(e) =>
-                      setSettingsForm((prev) => ({
-                        ...prev,
-                        instagramUrl: e.target.value,
-                      }))
-                    }
-                    placeholder="https://instagram.com/picawatch"
-                    className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
-                  />
+                  <div>
+                    <label
+                      htmlFor="settings-instagram"
+                      className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8BFC9]"
+                    >
+                      Link Instagram (opzionale)
+                    </label>
+                    <input
+                      id="settings-instagram"
+                      type="url"
+                      value={settingsForm.instagramUrl}
+                      onChange={(e) =>
+                        setSettingsForm((prev) => ({
+                          ...prev,
+                          instagramUrl: e.target.value,
+                        }))
+                      }
+                      placeholder="https://instagram.com/..."
+                      className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+                    />
+                  </div>
                 </div>
               </div>
 

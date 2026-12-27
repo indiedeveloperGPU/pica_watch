@@ -36,6 +36,7 @@ export interface SiteSettings {
   heroPayoff: string;
   heroSubtitle: string;
   whatsappNumber: string;
+  phone: string;
   email: string;
   instagramUrl: string;
 }
