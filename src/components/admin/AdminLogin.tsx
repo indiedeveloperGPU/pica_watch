@@ -16,7 +16,11 @@ export function AdminLogin() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!password.trim() || submitting) return;
+    if (submitting) return;
+    if (!password.trim()) {
+      setError("Inserisci il codice di accesso.");
+      return;
+    }
 
     setSubmitting(true);
     setError(null);
@@ -48,7 +52,7 @@ export function AdminLogin() {
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+        <form onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
           <div>
             <label
               htmlFor="access-code"
@@ -64,9 +68,8 @@ export function AdminLogin() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 autoComplete="current-password"
-                required
                 placeholder="Inserisci il codice"
-                className="w-full rounded-2xl border border-white/14 bg-black/45 py-3.5 pl-11 pr-12 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+                className="pica-input w-full rounded-2xl py-3.5 pl-11 pr-12 text-sm"
               />
               <button
                 type="button"

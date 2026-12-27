@@ -15,19 +15,36 @@ export function AdminSettingsForm({
 }: AdminSettingsFormProps) {
   const [form, setForm] = useState<SiteSettings>(initialSettings);
   const [saving, setSaving] = useState(false);
+  const [validationError, setValidationError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setValidationError(null);
+
+    const cleaned: SiteSettings = {
+      heroPayoff: form.heroPayoff.trim(),
+      heroSubtitle: form.heroSubtitle.trim(),
+      whatsappNumber: form.whatsappNumber.trim(),
+      phone: form.phone.trim(),
+      email: form.email.trim(),
+      instagramUrl: form.instagramUrl.trim(),
+    };
+
+    if (cleaned.heroPayoff.length < 3) {
+      setValidationError("Inserisci il payoff principale della Hero.");
+      return;
+    }
+    if (cleaned.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned.email)) {
+      setValidationError("Inserisci un indirizzo e-mail valido.");
+      return;
+    }
+    if (cleaned.instagramUrl && !/^https?:\/\/\S+$/i.test(cleaned.instagramUrl)) {
+      setValidationError("Il link Instagram deve iniziare con https://");
+      return;
+    }
+
     setSaving(true);
     try {
-      const cleaned: SiteSettings = {
-        heroPayoff: form.heroPayoff.trim(),
-        heroSubtitle: form.heroSubtitle.trim(),
-        whatsappNumber: form.whatsappNumber.trim(),
-        phone: form.phone.trim(),
-        email: form.email.trim(),
-        instagramUrl: form.instagramUrl.trim(),
-      };
       await onSave(cleaned);
       setForm(cleaned);
     } finally {
@@ -39,6 +56,7 @@ export function AdminSettingsForm({
     <section className="mt-6">
       <form
         onSubmit={handleSubmit}
+        noValidate
         className="liquid-glass rounded-[28px] p-6 sm:p-8"
       >
         <div className="mb-6">
@@ -63,12 +81,11 @@ export function AdminSettingsForm({
             <input
               id="settings-hero-payoff"
               type="text"
-              required
               value={form.heroPayoff}
               onChange={(e) =>
                 setForm((prev) => ({ ...prev, heroPayoff: e.target.value }))
               }
-              className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] focus:border-[#D4AF6A]/70 focus:outline-none"
+              className="pica-input w-full rounded-2xl px-4 py-3 text-sm"
             />
           </div>
 
@@ -86,7 +103,7 @@ export function AdminSettingsForm({
               onChange={(e) =>
                 setForm((prev) => ({ ...prev, heroSubtitle: e.target.value }))
               }
-              className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm leading-relaxed text-[#F4F5F7] focus:border-[#D4AF6A]/70 focus:outline-none"
+              className="pica-input w-full resize-none rounded-2xl px-4 py-3 text-sm leading-relaxed"
             />
           </div>
 
@@ -109,7 +126,7 @@ export function AdminSettingsForm({
                   }))
                 }
                 placeholder="+39 388 7976779"
-                className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+                className="pica-input w-full rounded-2xl px-4 py-3 text-sm"
               />
             </div>
 
@@ -128,7 +145,7 @@ export function AdminSettingsForm({
                   setForm((prev) => ({ ...prev, phone: e.target.value }))
                 }
                 placeholder="+39 085 9118587"
-                className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+                className="pica-input w-full rounded-2xl px-4 py-3 text-sm"
               />
             </div>
           </div>
@@ -149,7 +166,7 @@ export function AdminSettingsForm({
                   setForm((prev) => ({ ...prev, email: e.target.value }))
                 }
                 placeholder="info@angelopica.com"
-                className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+                className="pica-input w-full rounded-2xl px-4 py-3 text-sm"
               />
             </div>
 
@@ -168,10 +185,19 @@ export function AdminSettingsForm({
                   setForm((prev) => ({ ...prev, instagramUrl: e.target.value }))
                 }
                 placeholder="https://instagram.com/..."
-                className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+                className="pica-input w-full rounded-2xl px-4 py-3 text-sm"
               />
             </div>
           </div>
+
+          {validationError ? (
+            <div
+              role="alert"
+              className="rounded-2xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-xs text-rose-200"
+            >
+              {validationError}
+            </div>
+          ) : null}
         </div>
 
         <div className="mt-7 flex justify-end border-t border-white/10 pt-5">

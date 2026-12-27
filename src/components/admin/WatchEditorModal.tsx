@@ -3,14 +3,45 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Loader2, Sparkles, X } from "lucide-react";
 import { WatchImageUploader } from "@/components/admin/WatchImageUploader";
+import { PicaColorPicker } from "@/components/ui/PicaColorPicker";
+import {
+  PicaSelect,
+  type PicaSelectOption,
+} from "@/components/ui/PicaSelect";
+import { PicaSwitch } from "@/components/ui/PicaSwitch";
 import { deleteOrphanImage } from "@/services/admin-api";
 import {
   LUXURY_ACCENT_PRESETS,
-  WATCH_STATUSES,
   type WatchCollection,
   type WatchItem,
   type WatchStatus,
 } from "@/types/catalog";
+
+const COLLECTION_OPTIONS: readonly PicaSelectOption<WatchCollection>[] = [
+  {
+    value: "classica",
+    label: "Collezione Classica",
+    description: "Sezione principale con quadranti classici",
+    dotColor: "#D4AF6A",
+  },
+  {
+    value: "special",
+    label: "Special Edition",
+    description: "Quadranti artistici e serie carte da gioco",
+    dotColor: "#C9CFD8",
+  },
+];
+
+const STATUS_OPTIONS: readonly PicaSelectOption<WatchStatus>[] = [
+  { value: "Disponibile", label: "Disponibile", dotColor: "#34D399" },
+  {
+    value: "Edizione Limitata",
+    label: "Edizione Limitata",
+    dotColor: "#E5C77B",
+  },
+  { value: "Su Richiesta", label: "Su Richiesta", dotColor: "#93C5FD" },
+  { value: "Venduto", label: "Venduto", dotColor: "#FB7185" },
+];
 
 interface WatchEditorModalProps {
   watch: WatchItem | null;
@@ -133,6 +164,11 @@ export function WatchEditorModal({
       setError("Inserisci un colore accento esadecimale valido (es. #D4AF6A).");
       return;
     }
+    const trimmedPaypal = paypalUrl.trim();
+    if (trimmedPaypal && !/^https?:\/\/\S+$/i.test(trimmedPaypal)) {
+      setError("Inserisci un link PayPal valido che inizi con https://");
+      return;
+    }
 
     setSaving(true);
     try {
@@ -228,7 +264,7 @@ export function WatchEditorModal({
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-6">
+        <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-6">
           <WatchImageUploader
             initialPreviewUrl={watch?.imageUrl ?? ""}
             onUploaded={handleImageUploaded}
@@ -247,11 +283,10 @@ export function WatchEditorModal({
               <input
                 id="watch-model-name"
                 type="text"
-                required
                 value={modelName}
                 onChange={(e) => setModelName(e.target.value)}
                 placeholder="es. PICA I"
-                className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+                className="pica-input w-full rounded-2xl px-4 py-3 text-sm"
               />
             </div>
 
@@ -268,7 +303,7 @@ export function WatchEditorModal({
                 value={dialName}
                 onChange={(e) => setDialName(e.target.value)}
                 placeholder="es. Quadrante Nero & Oro"
-                className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+                className="pica-input w-full rounded-2xl px-4 py-3 text-sm"
               />
             </div>
 
@@ -285,7 +320,7 @@ export function WatchEditorModal({
                 value={price}
                 onChange={(e) => setPrice(e.target.value)}
                 placeholder="es. EURO 99,00"
-                className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+                className="pica-input w-full rounded-2xl px-4 py-3 text-sm"
               />
             </div>
 
@@ -296,19 +331,13 @@ export function WatchEditorModal({
               >
                 Sezione Collezione
               </label>
-              <select
+              <PicaSelect
                 id="watch-collection"
                 value={collection}
-                onChange={(e) => setCollection(e.target.value as WatchCollection)}
-                className="w-full rounded-2xl border border-white/14 bg-[#0D0E12] px-4 py-3 text-sm text-[#F4F5F7] focus:border-[#D4AF6A]/70 focus:outline-none"
-              >
-                <option value="classica" className="bg-[#0D0E12] text-white">
-                  Collezione Classica
-                </option>
-                <option value="special" className="bg-[#0D0E12] text-white">
-                  Special Edition
-                </option>
-              </select>
+                options={COLLECTION_OPTIONS}
+                onChange={setCollection}
+                ariaLabel="Sezione Collezione"
+              />
             </div>
 
             <div className="sm:col-span-2">
@@ -318,18 +347,13 @@ export function WatchEditorModal({
               >
                 Stato Disponibilità
               </label>
-              <select
+              <PicaSelect
                 id="watch-status"
                 value={status}
-                onChange={(e) => setStatus(e.target.value as WatchStatus)}
-                className="w-full rounded-2xl border border-white/14 bg-[#0D0E12] px-4 py-3 text-sm text-[#F4F5F7] focus:border-[#D4AF6A]/70 focus:outline-none"
-              >
-                {WATCH_STATUSES.map((st) => (
-                  <option key={st} value={st} className="bg-[#0D0E12] text-white">
-                    {st}
-                  </option>
-                ))}
-              </select>
+                options={STATUS_OPTIONS}
+                onChange={setStatus}
+                ariaLabel="Stato Disponibilità"
+              />
             </div>
           </div>
 
@@ -346,7 +370,7 @@ export function WatchEditorModal({
               value={paypalUrl}
               onChange={(e) => setPaypalUrl(e.target.value)}
               placeholder="https://www.paypal.com/ncp/payment/..."
-              className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+              className="pica-input w-full rounded-2xl px-4 py-3 text-sm"
             />
           </div>
 
@@ -363,7 +387,7 @@ export function WatchEditorModal({
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="Descrivi carattere del quadrante, finiture e dettagli distintivi..."
-              className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+              className="pica-input w-full resize-none rounded-2xl px-4 py-3 text-sm"
             />
           </div>
 
@@ -371,47 +395,11 @@ export function WatchEditorModal({
             <label className="mb-2 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8BFC9]">
               Colore Accento / Micro-Alone sul Marmo
             </label>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <label className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1.5">
-                <input
-                  type="color"
-                  value={
-                    /^#[0-9A-Fa-f]{6}$/.test(accentColor)
-                      ? accentColor
-                      : "#D4AF6A"
-                  }
-                  onChange={(e) => setAccentColor(e.target.value.toUpperCase())}
-                  className="h-5 w-5 cursor-pointer rounded-full border-0 bg-transparent p-0"
-                />
-                <input
-                  type="text"
-                  value={accentColor}
-                  onChange={(e) => setAccentColor(e.target.value)}
-                  maxLength={7}
-                  aria-label="Codice esadecimale colore accento"
-                  className="w-20 bg-transparent font-mono text-xs text-[#F4F5F7] focus:outline-none"
-                />
-              </label>
-
-              {LUXURY_ACCENT_PRESETS.map((preset) => (
-                <button
-                  key={preset.name}
-                  type="button"
-                  onClick={() => setAccentColor(preset.hex)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs transition-colors ${
-                    accentColor.toUpperCase() === preset.hex.toUpperCase()
-                      ? "border-[#E5C77B] bg-[#D4AF6A]/20 text-[#FCF0CA]"
-                      : "border-white/12 bg-white/[0.03] text-[#B8BFC9] hover:border-white/25"
-                  }`}
-                >
-                  <span
-                    className="h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: preset.hex }}
-                  />
-                  {preset.name}
-                </button>
-              ))}
-            </div>
+            <PicaColorPicker
+              value={accentColor}
+              onChange={setAccentColor}
+              presets={LUXURY_ACCENT_PRESETS}
+            />
           </div>
 
           <div className="rounded-2xl border border-white/10 bg-white/[0.02] p-4">
@@ -424,67 +412,49 @@ export function WatchEditorModal({
                 value={specCassa}
                 onChange={(e) => setSpecCassa(e.target.value)}
                 placeholder="Cassa"
-                className="rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-[#E5E8EE] placeholder:text-[#6B7280] focus:border-[#D4AF6A]/60 focus:outline-none"
+                className="pica-input rounded-xl px-3.5 py-2.5 text-xs"
               />
               <input
                 type="text"
                 value={specQuadrante}
                 onChange={(e) => setSpecQuadrante(e.target.value)}
                 placeholder="Quadrante"
-                className="rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-[#E5E8EE] placeholder:text-[#6B7280] focus:border-[#D4AF6A]/60 focus:outline-none"
+                className="pica-input rounded-xl px-3.5 py-2.5 text-xs"
               />
               <input
                 type="text"
                 value={specCinturino}
                 onChange={(e) => setSpecCinturino(e.target.value)}
                 placeholder="Cinturino"
-                className="rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-[#E5E8EE] placeholder:text-[#6B7280] focus:border-[#D4AF6A]/60 focus:outline-none"
+                className="pica-input rounded-xl px-3.5 py-2.5 text-xs"
               />
               <input
                 type="text"
                 value={specMovimento}
                 onChange={(e) => setSpecMovimento(e.target.value)}
                 placeholder="Movimento"
-                className="rounded-xl border border-white/10 bg-black/40 px-3.5 py-2.5 text-xs text-[#E5E8EE] placeholder:text-[#6B7280] focus:border-[#D4AF6A]/60 focus:outline-none"
+                className="pica-input rounded-xl px-3.5 py-2.5 text-xs"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-white/12 bg-white/[0.03] px-4 py-3.5">
-              <div>
-                <span className="flex items-center gap-1.5 text-xs font-medium text-[#F4F5F7]">
-                  <Sparkles className="h-3.5 w-3.5 text-[#E5C77B]" />
-                  Mostra nella Hero
-                </span>
-                <span className="mt-0.5 block text-[11px] text-[#8B929F]">
-                  Incluso nel Dial Morph 3D in apertura
-                </span>
-              </div>
-              <input
-                type="checkbox"
-                checked={featuredInHero}
-                onChange={(e) => setFeaturedInHero(e.target.checked)}
-                className="h-5 w-5 accent-[#D4AF6A]"
-              />
-            </label>
+            <PicaSwitch
+              id="watch-featured-hero"
+              checked={featuredInHero}
+              onChange={setFeaturedInHero}
+              label="Mostra nella Hero"
+              description="Incluso nel Dial Morph 3D in apertura"
+              icon={<Sparkles className="h-3.5 w-3.5 text-[#E5C77B]" />}
+            />
 
-            <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-white/12 bg-white/[0.03] px-4 py-3.5">
-              <div>
-                <span className="block text-xs font-medium text-[#F4F5F7]">
-                  Visibile in vetrina
-                </span>
-                <span className="mt-0.5 block text-[11px] text-[#8B929F]">
-                  Disattiva per nascondere temporaneamente
-                </span>
-              </div>
-              <input
-                type="checkbox"
-                checked={visible}
-                onChange={(e) => setVisible(e.target.checked)}
-                className="h-5 w-5 accent-[#D4AF6A]"
-              />
-            </label>
+            <PicaSwitch
+              id="watch-visible"
+              checked={visible}
+              onChange={setVisible}
+              label="Visibile in vetrina"
+              description="Disattiva per nascondere temporaneamente"
+            />
           </div>
 
           {error ? (
