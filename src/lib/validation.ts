@@ -1,10 +1,11 @@
 import { z } from "zod";
-import { WATCH_STATUSES } from "@/types/catalog";
+import { WATCH_COLLECTIONS, WATCH_STATUSES } from "@/types/catalog";
 
 const hexColorRegex = /^#[0-9A-Fa-f]{6}$/;
 const safeImageKeyRegex = /^watches\/[a-zA-Z0-9._-]+\.(webp|jpg|jpeg|png)$/;
 
 export const watchStatusSchema = z.enum(WATCH_STATUSES);
+export const watchCollectionSchema = z.enum(WATCH_COLLECTIONS);
 
 export const watchSpecsSchema = z
   .object({
@@ -30,6 +31,7 @@ export const watchItemSchema = z.object({
       "Inserisci un link PayPal valido (https://...)"
     )
     .optional(),
+  collection: watchCollectionSchema.default("classica"),
   status: watchStatusSchema,
   accentColor: z
     .string()
@@ -45,6 +47,8 @@ export const watchItemSchema = z.object({
         val.startsWith("https://") ||
         val.startsWith("http://") ||
         val.startsWith("/demo/") ||
+        val.startsWith("/watches/") ||
+        val.startsWith("/editorial/") ||
         val.startsWith("/api/local-media/"),
       "URL immagine non valido"
     ),

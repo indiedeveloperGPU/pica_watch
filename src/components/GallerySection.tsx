@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { ShieldCheck } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -19,6 +19,16 @@ export function GallerySection({
   onSelectWatch,
 }: GallerySectionProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
+
+  const classicWatches = useMemo(
+    () => watches.filter((w) => (w.collection ?? "classica") === "classica"),
+    [watches]
+  );
+
+  const specialWatches = useMemo(
+    () => watches.filter((w) => w.collection === "special"),
+    [watches]
+  );
 
   // Micro-parallasse pulita e rivelazione allo scroll (desktop & mobile)
   useEffect(() => {
@@ -90,24 +100,80 @@ export function GallerySection({
           </div>
         </div>
 
-        {/* Griglia 3D responsiva fluida (da 1 a 30+ pezzi) */}
-        {watches.length > 0 ? (
-          <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-7">
-            {watches.map((watch) => (
-              <WatchCard
-                key={watch.id}
-                watch={watch}
-                onSelect={onSelectWatch}
-              />
-            ))}
+        {/* SEZIONE 1: COLLEZIONE CLASSICA */}
+        {classicWatches.length > 0 ? (
+          <div className="mt-12 lg:mt-16">
+            {specialWatches.length > 0 ? (
+              <div className="mb-7 flex flex-col gap-2 border-b border-white/10 pb-5 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#D4AF6A]">
+                    Linea Classica · {classicWatches.length} Modelli
+                  </p>
+                  <h2 className="mt-1 font-serif text-2xl font-medium text-[#F5F6F8] sm:text-3xl">
+                    Collezione Classica
+                  </h2>
+                </div>
+                <p className="text-xs text-[#9EA5B2]">
+                  Quadranti essenziali con numeri romani e dettagli dorati.
+                </p>
+              </div>
+            ) : null}
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+              {classicWatches.map((watch) => (
+                <WatchCard
+                  key={watch.id}
+                  watch={watch}
+                  onSelect={onSelectWatch}
+                />
+              ))}
+            </div>
           </div>
-        ) : (
+        ) : null}
+
+        {/* SEZIONE 2: SPECIAL EDITION (QUADRANTE D'ARTE / CARTE) */}
+        {specialWatches.length > 0 ? (
+          <div
+            id="special-edition"
+            className="mt-16 scroll-mt-28 lg:mt-24"
+          >
+            <div className="mb-8 flex flex-col gap-2 border-b border-[#D4AF6A]/25 pb-5 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <div className="mb-2 inline-flex items-center gap-3">
+                  <span className="h-px w-8 bg-gradient-to-r from-[#D4AF6A] to-transparent" />
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#D4AF6A]">
+                    Special Edition · {specialWatches.length} Modelli
+                  </p>
+                </div>
+                <h2 className="font-serif text-3xl font-medium text-[#F6F7F9] sm:text-4xl">
+                  Quando il quadrante diventa arte
+                </h2>
+              </div>
+              <p className="max-w-sm text-xs leading-relaxed text-[#A8AFBC] sm:text-right">
+                La geometria rimane. Il linguaggio cambia. Quadranti d’autore
+                tra iconografia, memoria e arte contemporanea.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+              {specialWatches.map((watch) => (
+                <WatchCard
+                  key={watch.id}
+                  watch={watch}
+                  onSelect={onSelectWatch}
+                />
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        {watches.length === 0 ? (
           <div className="liquid-glass mt-10 rounded-3xl p-10 text-center">
             <p className="font-serif text-2xl text-[#E5E8EE]">
               La collezione è in fase di aggiornamento.
             </p>
           </div>
-        )}
+        ) : null}
       </div>
     </section>
   );

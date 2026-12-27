@@ -14,6 +14,10 @@ export interface WatchSpecs {
   movimento?: string;
 }
 
+export const WATCH_COLLECTIONS = ["classica", "special"] as const;
+
+export type WatchCollection = (typeof WATCH_COLLECTIONS)[number];
+
 export interface WatchItem {
   id: string;
   modelName: string;
@@ -21,6 +25,7 @@ export interface WatchItem {
   description: string;
   price: string;
   paypalUrl?: string;
+  collection?: WatchCollection;
   status: WatchStatus;
   accentColor: string;
   imageUrl: string;

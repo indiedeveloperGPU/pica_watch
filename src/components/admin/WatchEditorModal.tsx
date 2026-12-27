@@ -18,6 +18,7 @@ import {
   LUXURY_ACCENT_PRESETS,
   WATCH_STATUSES,
   type PresignResponse,
+  type WatchCollection,
   type WatchItem,
   type WatchStatus,
 } from "@/types/catalog";
@@ -53,6 +54,9 @@ export function WatchEditorModal({
   const [description, setDescription] = useState(watch?.description ?? "");
   const [price, setPrice] = useState(watch?.price ?? "EURO 99,00");
   const [paypalUrl, setPaypalUrl] = useState(watch?.paypalUrl ?? "");
+  const [collection, setCollection] = useState<WatchCollection>(
+    watch?.collection ?? "classica"
+  );
   const [status, setStatus] = useState<WatchStatus>(watch?.status ?? "Disponibile");
   const [accentColor, setAccentColor] = useState(watch?.accentColor ?? "#D4AF6A");
   const [featuredInHero, setFeaturedInHero] = useState(watch?.featuredInHero ?? true);
@@ -235,6 +239,7 @@ export function WatchEditorModal({
         description: description.trim(),
         price: price.trim(),
         paypalUrl: paypalUrl.trim() || undefined,
+        collection,
         status,
         accentColor: accentColor.toUpperCase(),
         imageUrl: imageUrl.trim(),
@@ -469,6 +474,28 @@ export function WatchEditorModal({
                 placeholder="es. € 490"
                 className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
               />
+            </div>
+
+            <div>
+              <label
+                htmlFor="watch-collection"
+                className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8BFC9]"
+              >
+                Sezione Collezione
+              </label>
+              <select
+                id="watch-collection"
+                value={collection}
+                onChange={(e) => setCollection(e.target.value as WatchCollection)}
+                className="w-full rounded-2xl border border-white/14 bg-[#0D0E12] px-4 py-3 text-sm text-[#F4F5F7] focus:border-[#D4AF6A]/70 focus:outline-none"
+              >
+                <option value="classica" className="bg-[#0D0E12] text-white">
+                  Collezione Classica
+                </option>
+                <option value="special" className="bg-[#0D0E12] text-white">
+                  Special Edition
+                </option>
+              </select>
             </div>
 
             <div>

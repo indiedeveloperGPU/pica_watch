@@ -11,6 +11,7 @@ import { ConciergeFooter } from "@/components/MaisonFooterSection";
 import { MarbleBackground } from "@/components/MarbleBackground";
 import { Navbar } from "@/components/Navbar";
 import { QuickViewModal } from "@/components/QuickViewModal";
+import { ShippingWarrantySection } from "@/components/ShippingWarrantySection";
 import type { CatalogData, WatchItem } from "@/types/catalog";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -120,6 +121,8 @@ export function CollezioneClient({ catalog }: CollezioneClientProps) {
           watches={visibleWatches}
           onSelectWatch={setSelectedWatch}
         />
+
+        <ShippingWarrantySection />
 
         <ConciergeFooter settings={catalog.settings} />
       </main>
