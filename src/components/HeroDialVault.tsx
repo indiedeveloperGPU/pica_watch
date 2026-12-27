@@ -379,7 +379,11 @@ export function HeroDialVault({
               {featured.length > 1 ? (
                 <div className="mt-3 flex items-center justify-between gap-3 px-1.5">
                   <span className="truncate font-serif text-base text-[#EAECEF]">
-                    {activeWatch?.dialName || "Collezione PICA"}
+                    {activeWatch
+                      ? activeWatch.dialName
+                        ? `${activeWatch.modelName} · ${activeWatch.dialName}`
+                        : activeWatch.modelName
+                      : "Collezione PICA"}
                   </span>
 
                   <div className="flex shrink-0 items-center gap-1.5">

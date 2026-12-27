@@ -20,6 +20,7 @@ export interface WatchItem {
   dialName: string;
   description: string;
   price: string;
+  paypalUrl?: string;
   status: WatchStatus;
   accentColor: string;
   imageUrl: string;

@@ -438,10 +438,10 @@ export function AdminDashboard({
 
                       <div className="min-w-0">
                         <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[#8E95A2]">
-                          {watch.modelName}
+                          {watch.dialName || "Collezione PICA"}
                         </p>
                         <h2 className="truncate font-serif text-xl font-medium text-[#F5F6F8]">
-                          {watch.dialName}
+                          {watch.modelName}
                         </h2>
                         <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px]">
                           <span className="font-serif text-sm text-[#E5C77B]">

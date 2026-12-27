@@ -48,10 +48,11 @@ export function WatchEditorModal({
 }: WatchEditorModalProps) {
   const isEditing = watch !== null;
 
-  const [modelName, setModelName] = useState(watch?.modelName ?? "PICA Tank Classique");
+  const [modelName, setModelName] = useState(watch?.modelName ?? "PICA ");
   const [dialName, setDialName] = useState(watch?.dialName ?? "");
   const [description, setDescription] = useState(watch?.description ?? "");
-  const [price, setPrice] = useState(watch?.price ?? "");
+  const [price, setPrice] = useState(watch?.price ?? "EURO 99,00");
+  const [paypalUrl, setPaypalUrl] = useState(watch?.paypalUrl ?? "");
   const [status, setStatus] = useState<WatchStatus>(watch?.status ?? "Disponibile");
   const [accentColor, setAccentColor] = useState(watch?.accentColor ?? "#D4AF6A");
   const [featuredInHero, setFeaturedInHero] = useState(watch?.featuredInHero ?? true);
@@ -215,10 +216,6 @@ export function WatchEditorModal({
       setError("Inserisci il nome del modello.");
       return;
     }
-    if (!dialName.trim()) {
-      setError("Inserisci il nome del quadrante.");
-      return;
-    }
     if (!imageUrl.trim()) {
       setError("Carica prima la fotografia dell'orologio.");
       return;
@@ -237,6 +234,7 @@ export function WatchEditorModal({
         dialName: dialName.trim(),
         description: description.trim(),
         price: price.trim(),
+        paypalUrl: paypalUrl.trim() || undefined,
         status,
         accentColor: accentColor.toUpperCase(),
         imageUrl: imageUrl.trim(),
@@ -444,15 +442,14 @@ export function WatchEditorModal({
                 htmlFor="watch-dial-name"
                 className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8BFC9]"
               >
-                Nome Quadrante / Sottotitolo *
+                Sottotitolo / Quadrante (opzionale)
               </label>
               <input
                 id="watch-dial-name"
                 type="text"
-                required
                 value={dialName}
                 onChange={(e) => setDialName(e.target.value)}
-                placeholder="es. Smeraldo Imperiale"
+                placeholder="es. Quadrante Nero & Oro"
                 className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
               />
             </div>
@@ -494,6 +491,24 @@ export function WatchEditorModal({
                 ))}
               </select>
             </div>
+          </div>
+
+          {/* Link PayPal Acquista Ora */}
+          <div>
+            <label
+              htmlFor="watch-paypal-url"
+              className="mb-1.5 block text-[11px] font-medium uppercase tracking-[0.2em] text-[#B8BFC9]"
+            >
+              Link PayPal — Acquista Ora (opzionale)
+            </label>
+            <input
+              id="watch-paypal-url"
+              type="url"
+              value={paypalUrl}
+              onChange={(e) => setPaypalUrl(e.target.value)}
+              placeholder="https://www.paypal.com/ncp/payment/..."
+              className="w-full rounded-2xl border border-white/14 bg-black/45 px-4 py-3 text-sm text-[#F4F5F7] placeholder:text-[#6C7380] focus:border-[#D4AF6A]/70 focus:outline-none"
+            />
           </div>
 
           {/* Descrizione breve */}

@@ -18,9 +18,18 @@ export const watchSpecsSchema = z
 export const watchItemSchema = z.object({
   id: z.string().trim().min(1).max(80),
   modelName: z.string().trim().min(1, "Il nome del modello è obbligatorio").max(120),
-  dialName: z.string().trim().min(1, "Il nome del quadrante è obbligatorio").max(120),
+  dialName: z.string().trim().max(120).default(""),
   description: z.string().trim().max(800).default(""),
   price: z.string().trim().max(48).default(""),
+  paypalUrl: z
+    .string()
+    .trim()
+    .max(500)
+    .refine(
+      (v) => v === "" || v.startsWith("https://") || v.startsWith("http://"),
+      "Inserisci un link PayPal valido (https://...)"
+    )
+    .optional(),
   status: watchStatusSchema,
   accentColor: z
     .string()

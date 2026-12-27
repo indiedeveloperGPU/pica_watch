@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Mail, MessageCircle, ShieldCheck, X } from "lucide-react";
+import { Mail, MessageCircle, ShieldCheck, ShoppingBag, X } from "lucide-react";
 import { buildWhatsappUrl, formatPriceDisplay } from "@/lib/validation";
 import type { SiteSettings, WatchItem } from "@/types/catalog";
 
@@ -39,7 +39,9 @@ export function QuickViewModal({
     return null;
   }
 
-  const fullTitle = `${watch.modelName} — ${watch.dialName}`;
+  const fullTitle = watch.dialName.trim()
+    ? `${watch.modelName} — ${watch.dialName}`
+    : watch.modelName;
   const whatsappMessage = `Buongiorno Maison PICA, desidero ricevere informazioni e disponibilità per l'orologio "${fullTitle}".`;
   const whatsappHref = buildWhatsappUrl(settings.whatsappNumber, whatsappMessage);
   const emailHref = settings.email
@@ -140,8 +142,14 @@ export function QuickViewModal({
               id="quickview-title"
               className="mt-2.5 font-serif text-3xl font-medium leading-tight text-[#F6F7F9] sm:text-[2.15rem]"
             >
-              {watch.dialName}
+              {watch.modelName}
             </h2>
+
+            {watch.dialName.trim() ? (
+              <p className="mt-0.5 text-xs uppercase tracking-[0.22em] text-[#9EA5B2]">
+                {watch.dialName}
+              </p>
+            ) : null}
 
             <p className="mt-1.5 font-serif text-2xl font-medium text-[#E5C77B]">
               {formatPriceDisplay(watch.price)}
@@ -170,13 +178,29 @@ export function QuickViewModal({
               ))}
             </dl>
 
-            {/* CTA WhatsApp diretta + Email */}
+            {/* CTA Acquisto PayPal + WhatsApp + Email */}
             <div className="mt-4 flex flex-col gap-2.5">
+              {watch.paypalUrl ? (
+                <a
+                  href={watch.paypalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="liquid-glass-gold-cta inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FCF0CA]"
+                >
+                  <ShoppingBag className="h-4 w-4 text-[#E5C77B]" />
+                  Acquista ora · PayPal
+                </a>
+              ) : null}
+
               <a
                 href={whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="liquid-glass-gold-cta inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FCF0CA]"
+                className={
+                  watch.paypalUrl
+                    ? "inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/14 bg-white/[0.04] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[#E4E8EE] transition-colors hover:border-[#D4AF6A]/50 hover:text-white"
+                    : "liquid-glass-gold-cta inline-flex w-full items-center justify-center gap-2.5 rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#FCF0CA]"
+                }
               >
                 <MessageCircle className="h-4 w-4 text-[#E5C77B]" />
                 Richiedi su WhatsApp
@@ -196,7 +220,9 @@ export function QuickViewModal({
             <div className="mt-3.5 flex items-center gap-2 text-[11px] text-[#8A919E]">
               <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#D4AF6A]" />
               <span>
-                Consulenza privata diretta con la Maison · Consegna dedicata.
+                {watch.paypalUrl
+                  ? "Pagamento sicuro tramite PayPal · Assistenza diretta Maison PICA."
+                  : "Consulenza privata diretta con la Maison · Consegna dedicata."}
               </span>
             </div>
           </div>
