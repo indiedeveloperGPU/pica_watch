@@ -293,13 +293,10 @@ export function HeroDialVault({
                   className="watch-vignette pointer-events-none absolute inset-0 z-20"
                 />
 
-                <div className="pointer-events-none absolute inset-x-4 top-3.5 z-30 flex items-center justify-between text-[10px] font-medium uppercase tracking-[0.24em] text-[#E5E8EE]/75">
+                <div className="pointer-events-none absolute inset-x-4 top-3.5 z-30 flex items-center justify-start text-[10px] font-medium uppercase tracking-[0.24em] text-[#E5E8EE]/75">
                   <span className="rounded-full bg-black/45 px-2.5 py-1 backdrop-blur-md">
                     {String(safeIndex + 1).padStart(2, "0")} /{" "}
                     {String(Math.max(featured.length, 1)).padStart(2, "0")}
-                  </span>
-                  <span className="rounded-full bg-black/45 px-2.5 py-1 text-[#E5C77B]/90 backdrop-blur-md">
-                    {HERO_CONTENT.vaultBadge}
                   </span>
                 </div>
               </div>

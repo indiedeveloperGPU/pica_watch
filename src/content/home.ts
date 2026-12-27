@@ -2,7 +2,6 @@ export const HERO_CONTENT = {
   eyebrow: "Maison PICA · Alta Orologeria",
   detailsCta: "Dettagli & Concierge",
   exploreCta: "Esplora la Collezione",
-  vaultBadge: "Dial Vault",
   emptyVaultText: "Nessun orologio in vetrina",
 } as const;
 
